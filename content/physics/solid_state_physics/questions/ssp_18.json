@@ -1,0 +1,24 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 3: Hall Effect (Ge)",
+    "topics": [
+        "Lab 3: Hall Effect (Ge)",
+        "Hall Effect",
+        "Error Analysis",
+        "Uncertainty Propagation"
+    ],
+    "references": [
+        {
+            "book": "Lab 3 Manual: Hall Effect (Ge)",
+            "chapter": "3.6",
+            "topic": "Uncertainty propagation in the Hall coefficient"
+        }
+    ],
+    "difficulty": "easy",
+    "submodule": "lab_exam"
+}

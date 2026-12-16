@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 2: Electronic Transport (Sn)",
+    "topics": [
+        "Lab 2: Electronic Transport (Sn)",
+        "Electronic Transport",
+        "Four-Point Measurement",
+        "Instrumentation"
+    ],
+    "references": [
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "2.3 & D.4",
+            "topic": "Four-point resistance measurements & amplifier gain"
+        },
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "C.1",
+            "topic": "Two-point and four-point resistance measurements"
+        }
+    ],
+    "difficulty": "easy",
+    "submodule": "lab_exam"
+}

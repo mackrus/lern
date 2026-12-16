@@ -1,0 +1,29 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 2: Electronic Transport (Sn)",
+    "topics": [
+        "Lab 2: Electronic Transport (Sn)",
+        "Electronic Transport",
+        "Resistivity",
+        "Temperature Dependence"
+    ],
+    "references": [
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "2.2 & 2.4",
+            "topic": "Theoretical background & resistivity temperature dependence"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "9.5",
+            "topic": "The Electrical Conductivity of Metals"
+        }
+    ],
+    "difficulty": "easy",
+    "submodule": "lab_exam"
+}

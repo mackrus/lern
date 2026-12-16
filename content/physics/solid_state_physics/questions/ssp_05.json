@@ -1,0 +1,29 @@
+{
+    "correct_index": 3,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 1: X-ray Powder Diffraction",
+    "topics": [
+        "Lab 1: X-ray Powder Diffraction",
+        "X-ray Diffraction",
+        "Structure Factor",
+        "Systematic Absences"
+    ],
+    "references": [
+        {
+            "book": "Lab 1 Manual: X-ray Powder Diffraction",
+            "chapter": "1.3",
+            "topic": "Structure factor and systematic absences (Eq. 1.4)"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.6",
+            "topic": "The Structure Factor"
+        }
+    ],
+    "difficulty": "easy",
+    "submodule": "lab_exam"
+}

@@ -1,0 +1,29 @@
+{
+    "correct_index": 2,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 1: X-ray Powder Diffraction",
+    "topics": [
+        "Lab 1: X-ray Powder Diffraction",
+        "X-ray Diffraction",
+        "Bragg's Law",
+        "Lattice Parameter"
+    ],
+    "references": [
+        {
+            "book": "Lab 1 Manual: X-ray Powder Diffraction",
+            "chapter": "1.3",
+            "topic": "Bragg's law and cubic d-spacing (Eq. 1.1–1.3)"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.4",
+            "topic": "The Bragg Interpretation of the Laue Condition"
+        }
+    ],
+    "difficulty": "easy",
+    "submodule": "lab_exam"
+}

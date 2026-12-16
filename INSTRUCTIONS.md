@@ -37,7 +37,6 @@ Think brilliant.com but more minimal, built with Rust + WebAssembly + client-sid
     - Rust & JS suite: `npm run test:all` (runs `cargo test` plus Node tests in `tests/`).
     - Typst WASM coverage & compilation check: `uv run python -m unittest tests/test_typst_wasm_coverage.py` (set `FULL_VALIDATE=1` to compile every snippet via the `typst` CLI).
 - **Building**: Use `./build.sh` to build the Rust WASM package (`dist/pkg/`), copy Typst WASM assets to `dist/js/`, and run `uv run generate_questions.py` to build `dist/questions.json`.
-    - *(Optional)* `uv run compile_typst.py` incrementally compiles `.typ` files to `dist/content/<id>-{p}.svg` using `.typst_cache.json` for offline validation.
 - **Serving**: Use `uv run serve.py` (or `./restart.sh`) to serve `dist/` at `http://localhost:8001` with COOP/COEP headers and caching disabled.
 
 ---

@@ -47,8 +47,7 @@ body.math-mode {
     --prereq-border: #5c111c;
     --header-color: #ff4d6a;
     --accent-color: #ff4d6a;
-    /* Invert black Typst SVG to soft rosy-white */
-    --svg-filter: invert(92%) sepia(10%) saturate(1500%) hue-rotate(300deg) brightness(105%) contrast(105%);
+    --svg-filter: invert(1);
 }
 
 body.math-mode.light-mode {
@@ -79,8 +78,7 @@ body.physics-mode {
     --prereq-border: #1a4279;
     --header-color: #38bdf8;
     --accent-color: #38bdf8;
-    /* Invert black Typst SVG to soft cyan/white */
-    --svg-filter: invert(93%) sepia(20%) saturate(1200%) hue-rotate(175deg) brightness(105%) contrast(105%);
+    --svg-filter: invert(1);
 }
 
 body.physics-mode.light-mode {
@@ -111,7 +109,7 @@ body.biology-mode {
     --prereq-border: #1a3a1a;
     --header-color: #44ff44;
     --accent-color: #44ff44;
-    --svg-filter: invert(88%) sepia(21%) saturate(1034%) hue-rotate(67deg) brightness(107%) contrast(101%);
+    --svg-filter: invert(1);
 }
 
 body.biology-mode.light-mode {
@@ -124,7 +122,7 @@ body.biology-mode.light-mode {
     --prereq-border: #3d6b3d;
     --header-color: #74ff74;
     --accent-color: #74ff74;
-    --svg-filter: invert(95%) sepia(15%) saturate(800%) hue-rotate(85deg) brightness(105%) contrast(102%);
+    --svg-filter: invert(1);
 }
 
 /* --------------------------------------------------------------------------
@@ -142,7 +140,7 @@ body.programming-mode {
     --prereq-border: #283246;
     --header-color: #f59e0b;
     --accent-color: #f59e0b;
-    --svg-filter: invert(94%) sepia(8%) saturate(400%) hue-rotate(180deg) brightness(103%) contrast(102%);
+    --svg-filter: invert(1);
 }
 
 body.programming-mode.light-mode {

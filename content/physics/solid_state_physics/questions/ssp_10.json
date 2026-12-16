@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 2: Electronic Transport (Sn)",
+    "topics": [
+        "Lab 2: Electronic Transport (Sn)",
+        "Electronic Transport",
+        "Phonon Scattering",
+        "Matthiessen's Rule"
+    ],
+    "references": [
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "2.4 & A.4",
+            "topic": "Scattering mechanisms in crystalline metals"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "9.3 & 9.5",
+            "topic": "Scattering of Electrons in Bands & Electrical Conductivity of Metals"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

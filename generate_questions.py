@@ -175,6 +175,8 @@ for category in sorted(os.listdir(content_root)):
                 "explanation_raw": explanation_raw,
                 "alternatives": alternatives,
             }
+            if metadata.get("submodule"):
+                q_entry["submodule"] = metadata["submodule"]
             if is_python_code:
                 q_entry["question_type"] = "python_code"
                 q_entry["starter_code"] = metadata.get("starter_code", "")

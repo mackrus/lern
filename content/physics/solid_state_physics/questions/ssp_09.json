@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 2: Electronic Transport (Sn)",
+    "topics": [
+        "Lab 2: Electronic Transport (Sn)",
+        "Electronic Transport",
+        "Drude Model",
+        "Relaxation Time"
+    ],
+    "references": [
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "1.1 & A.1–A.2",
+            "topic": "Drude model & momentum relaxation time"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "9.4",
+            "topic": "The Boltzmann Equation and Relaxation Time"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

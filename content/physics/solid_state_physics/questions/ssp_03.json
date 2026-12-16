@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 1: X-ray Powder Diffraction",
+    "topics": [
+        "Lab 1: X-ray Powder Diffraction",
+        "X-ray Diffraction",
+        "Error Analysis",
+        "Uncertainty Propagation"
+    ],
+    "references": [
+        {
+            "book": "Lab 1 Manual: X-ray Powder Diffraction",
+            "chapter": "1.6",
+            "topic": "Propagating uncertainty in 2θ to lattice parameter a (Eq. 1.6)"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.7",
+            "topic": "Methods of Structure Analysis"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

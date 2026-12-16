@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 2: Electronic Transport (Sn)",
+    "topics": [
+        "Lab 2: Electronic Transport (Sn)",
+        "Electronic Transport",
+        "Drude Model",
+        "Liquid Metals"
+    ],
+    "references": [
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "A.4 & A.5",
+            "topic": "Liquid-state transport modeling & connection to experiment"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "9.1 & 9.5",
+            "topic": "Effective Mass & Electrical Conductivity of Metals"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

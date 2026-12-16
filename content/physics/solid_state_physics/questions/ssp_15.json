@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 3: Hall Effect (Ge)",
+    "topics": [
+        "Lab 3: Hall Effect (Ge)",
+        "Semiconductors",
+        "Band Gap",
+        "Intrinsic Regime"
+    ],
+    "references": [
+        {
+            "book": "Lab 3 Manual: Hall Effect (Ge)",
+            "chapter": "3.3 & 3.6",
+            "topic": "Intrinsic carrier density & band gap extraction"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "12.2",
+            "topic": "Charge Carrier Density in Intrinsic Semiconductors"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

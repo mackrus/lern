@@ -1,0 +1,29 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 1: X-ray Powder Diffraction",
+    "topics": [
+        "Lab 1: X-ray Powder Diffraction",
+        "X-ray Diffraction",
+        "Diffractometer Geometry",
+        "Lab Safety"
+    ],
+    "references": [
+        {
+            "book": "Lab 1 Manual: X-ray Powder Diffraction",
+            "chapter": "1.4",
+            "topic": "Apparatus and safety"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.7",
+            "topic": "Methods of Structure Analysis"
+        }
+    ],
+    "difficulty": "easy",
+    "submodule": "lab_exam"
+}

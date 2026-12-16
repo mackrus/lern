@@ -1,0 +1,29 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 2: Electronic Transport (Sn)",
+    "topics": [
+        "Lab 2: Electronic Transport (Sn)",
+        "Phase Transitions",
+        "Undercooling",
+        "Latent Heat"
+    ],
+    "references": [
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "1.2 & B.2–B.5",
+            "topic": "Latent heat, first-order phase transitions & cooling curves"
+        },
+        {
+            "book": "Lab 2 Manual: Electronic Transport (Sn)",
+            "chapter": "B.7",
+            "topic": "Electrical resistance during solidification"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

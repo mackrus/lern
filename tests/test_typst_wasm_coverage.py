@@ -6,6 +6,7 @@ import re
 import subprocess
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 QUESTIONS_JSON = "dist/questions.json"
 WASM_COMPILER = "dist/js/typst_ts_web_compiler_bg.wasm"
@@ -114,7 +115,13 @@ class TestTypstWasmCoverage(unittest.TestCase):
             f"Found {len(missing)} items missing raw Typst source for WASM rendering:\n"
             + "\n".join(f"  {m[0]} -> {m[1]} -> {m[2]}" for m in missing[:15]),
         )
-        self.assertEqual(total_questions, 314)
+        expected_questions = sum(
+            1
+            for p in Path("content").glob("*/*/questions/*.json")
+            if p.name != "library.json"
+        )
+        self.assertGreater(expected_questions, 0)
+        self.assertEqual(total_questions, expected_questions)
         self.assertGreaterEqual(total_alternatives, 1000)
 
     def test_no_leaked_macros_or_unmatched_delimiters(self):
