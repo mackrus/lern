@@ -19,12 +19,15 @@ export const Physics = {
                 break;
             }
         }
-        const labels = new Set(questions.map(q => q.label).filter(Boolean));
+        const labExamQuestions = questions.filter(q => q.submodule === "lab_exam");
+        const regularQuestions = questions.filter(q => q.submodule !== "lab_exam");
+        const regularLabels = new Set(regularQuestions.map(q => q.label).filter(Boolean));
         const isPythonCourse = courseName.toLowerCase() === "python" || questions.some(q => q.question_type === "python_code");
 
         const sandboxBtn = document.getElementById("mode-sandbox");
         const theoryBtn = document.getElementById("mode-theory");
         const challengesBtn = document.getElementById("mode-code-challenges");
+        const labExamBtn = document.getElementById("mode-lab-exam");
         const topicBtn = document.getElementById("mode-topic");
         const sixEasyBtn = document.getElementById("mode-six-easy");
         const sixHardBtn = document.getElementById("mode-six-hard");
@@ -61,7 +64,7 @@ export const Physics = {
                     }
                 };
             }
-            [topicBtn, sixEasyBtn, sixHardBtn, practiceBtn, examBtn].forEach(btn => {
+            [labExamBtn, topicBtn, sixEasyBtn, sixHardBtn, practiceBtn, examBtn].forEach(btn => {
                 setBtnVisible(btn, false);
             });
             return;
@@ -70,21 +73,30 @@ export const Physics = {
         [sandboxBtn, theoryBtn, challengesBtn].forEach(btn => {
             setBtnVisible(btn, false);
         });
+        if (labExamBtn) {
+            if (labExamQuestions.length > 0) {
+                setBtnVisible(labExamBtn, true);
+                labExamBtn.onclick = () => this.renderLabExamSubModes(courseName);
+            } else {
+                setBtnVisible(labExamBtn, false);
+            }
+        }
+        const hasRegular = regularQuestions.length > 0;
         if (topicBtn) {
-            setBtnVisible(topicBtn, true);
+            setBtnVisible(topicBtn, hasRegular);
             topicBtn.onclick = () => this.showTopicSelection(courseName, false);
         }
         if (sixEasyBtn) {
-            setBtnVisible(sixEasyBtn, true);
+            setBtnVisible(sixEasyBtn, hasRegular);
             sixEasyBtn.onclick = () => Navigation.startQuiz(courseName, "six_easy");
         }
         if (sixHardBtn) {
-            setBtnVisible(sixHardBtn, true);
+            setBtnVisible(sixHardBtn, hasRegular);
             sixHardBtn.onclick = () => Navigation.startQuiz(courseName, "six_hard");
         }
 
         if (practiceBtn) {
-            if (labels.has("practice")) {
+            if (hasRegular && regularLabels.has("practice")) {
                 setBtnVisible(practiceBtn, true);
                 practiceBtn.onclick = () => Navigation.startQuiz(courseName, "practice");
             } else {
@@ -93,7 +105,7 @@ export const Physics = {
         }
 
         if (examBtn) {
-            if (labels.has("exam")) {
+            if (hasRegular && regularLabels.has("exam")) {
                 setBtnVisible(examBtn, true);
                 examBtn.onclick = () => Navigation.startQuiz(courseName, "exam");
             } else {
@@ -127,6 +139,7 @@ export const Physics = {
         const sandboxBtn = document.getElementById("mode-sandbox");
         const theoryBtn = document.getElementById("mode-theory");
         const challengesBtn = document.getElementById("mode-code-challenges");
+        const labExamBtn = document.getElementById("mode-lab-exam");
         const topicBtn = document.getElementById("mode-topic");
         const sixEasyBtn = document.getElementById("mode-six-easy");
         const sixHardBtn = document.getElementById("mode-six-hard");
@@ -139,7 +152,7 @@ export const Physics = {
             btn.style.display = visible ? "" : "none";
         };
 
-        [sandboxBtn, theoryBtn, challengesBtn].forEach(btn => {
+        [sandboxBtn, theoryBtn, challengesBtn, labExamBtn].forEach(btn => {
             setBtnVisible(btn, false);
         });
 
@@ -165,17 +178,86 @@ export const Physics = {
         }
     },
 
-    showTopicSelection(courseName, isPythonTheory = false) {
+    renderLabExamSubModes(courseName) {
+        document.getElementById("app-content").style.display = "block";
+        document.getElementById("menu").style.display = "none";
+        document.getElementById("topic-selection").style.display = "none";
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("mode-selection").style.display = "block";
+
+        document.getElementById("selected-course-title-mode").innerText = `${courseName} — Lab Exam Prep`;
+        const backBtn = document.getElementById("back-to-courses-from-mode");
+        backBtn.innerText = "← Back";
+        backBtn.onclick = () => this.renderModeSelection(courseName);
+
+        const sandboxBtn = document.getElementById("mode-sandbox");
+        const theoryBtn = document.getElementById("mode-theory");
+        const challengesBtn = document.getElementById("mode-code-challenges");
+        const labExamBtn = document.getElementById("mode-lab-exam");
+        const topicBtn = document.getElementById("mode-topic");
+        const sixEasyBtn = document.getElementById("mode-six-easy");
+        const sixHardBtn = document.getElementById("mode-six-hard");
+        const practiceBtn = document.getElementById("mode-practice");
+        const examBtn = document.getElementById("mode-exam");
+
+        const setBtnVisible = (btn, visible) => {
+            if (!btn) return;
+            btn.hidden = !visible;
+            btn.style.display = visible ? "" : "none";
+        };
+
+        [sandboxBtn, theoryBtn, challengesBtn, labExamBtn].forEach(btn => {
+            setBtnVisible(btn, false);
+        });
+
+        if (topicBtn) {
+            setBtnVisible(topicBtn, true);
+            topicBtn.onclick = () => this.showTopicSelection(courseName, "lab_exam");
+        }
+        if (sixEasyBtn) {
+            setBtnVisible(sixEasyBtn, true);
+            sixEasyBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam_six_easy");
+        }
+        if (sixHardBtn) {
+            setBtnVisible(sixHardBtn, true);
+            sixHardBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam_six_hard");
+        }
+        if (practiceBtn) {
+            setBtnVisible(practiceBtn, true);
+            practiceBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam_practice");
+        }
+        if (examBtn) {
+            setBtnVisible(examBtn, true);
+            examBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam");
+        }
+    },
+
+    showTopicSelection(courseName, scope = false) {
+        const isPythonTheory = scope === true || scope === "python_theory";
+        const isLabExam = scope === "lab_exam";
+
         document.getElementById("app-content").style.display = "block";
         document.getElementById("menu").style.display = "none";
         document.getElementById("mode-selection").style.display = "none";
         document.getElementById("topic-selection").style.display = "block";
         document.getElementById("quiz").style.display = "none";
         
-        document.getElementById("selected-course-title").innerText = isPythonTheory ? `${courseName} — Theory` : courseName;
+        document.getElementById("selected-course-title").innerText = isPythonTheory
+            ? `${courseName} — Theory`
+            : isLabExam
+                ? `${courseName} — Lab Exam Prep`
+                : courseName;
         const backBtn = document.getElementById("back-to-courses");
-        backBtn.innerText = isPythonTheory ? "← Back to Theory" : "← Back to Courses";
-        backBtn.onclick = () => isPythonTheory ? this.renderTheorySubModes(courseName) : this.renderModeSelection(courseName);
+        backBtn.innerText = isPythonTheory
+            ? "← Back to Theory"
+            : isLabExam
+                ? "← Back to Lab Exam Prep"
+                : "← Back to Courses";
+        backBtn.onclick = () => {
+            if (isPythonTheory) this.renderTheorySubModes(courseName);
+            else if (isLabExam) this.renderLabExamSubModes(courseName);
+            else this.renderModeSelection(courseName);
+        };
 
         let questions = [];
         let courseInfo = null;
@@ -187,9 +269,13 @@ export const Physics = {
         }
         
         if (courseInfo && courseInfo.data) {
-            questions = isPythonTheory
-                ? courseInfo.data.filter(q => q.question_type !== "python_code")
-                : courseInfo.data;
+            if (isPythonTheory) {
+                questions = courseInfo.data.filter(q => q.question_type !== "python_code");
+            } else if (isLabExam) {
+                questions = courseInfo.data.filter(q => q.submodule === "lab_exam");
+            } else {
+                questions = courseInfo.data.filter(q => q.submodule !== "lab_exam");
+            }
         }
 
         const topics = new Set();
@@ -246,7 +332,7 @@ export const Physics = {
                 alert("Please select at least one topic.");
                 return;
             }
-            Navigation.startQuiz(courseName, "topic", { selectedTopics: Array.from(selectedTopics) });
+            Navigation.startQuiz(courseName, isLabExam ? "lab_exam_topic" : "topic", { selectedTopics: Array.from(selectedTopics) });
         };
     }
 };

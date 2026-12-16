@@ -205,6 +205,9 @@ export const Navigation = {
     },
 
     startQuiz(courseName, mode, state = null) {
+        const isLabExamMode = (m) => typeof m === "string" && m.startsWith("lab_exam");
+        const isTimedExamMode = (m) => m === "exam" || m === "lab_exam";
+
         State.currentCourse = courseName;
         State.currentMode = mode;
         State.setLastCourse(courseName);
@@ -226,7 +229,7 @@ export const Navigation = {
             State.pythonTestResults = {};
             State.currentBioParams = (state && state.bioParams) ? state.bioParams : null;
             State.currentSelectedTopics = (state && state.selectedTopics) ? state.selectedTopics : null;
-            State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (mode === "exam" ? Date.now() + 5 * 60 * 60 * 1000 : null);
+            State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (isTimedExamMode(mode) ? Date.now() + 5 * 60 * 60 * 1000 : null);
             localStorage.removeItem(`lern_progress_${courseName}`);
         }
 
@@ -289,9 +292,17 @@ export const Navigation = {
                 // Fallback for legacy state: preserve deterministic order without re-shuffling
                 const rawQuestions = courseInfo ? (courseInfo.data || []) : [];
                 const hasPythonChallenges = rawQuestions.some(q => q.question_type === "python_code");
-                const fullQuestions = (hasPythonChallenges && mode !== "code_challenges")
+                const nonPythonQuestions = (hasPythonChallenges && mode !== "code_challenges")
                     ? rawQuestions.filter(q => q.question_type !== "python_code")
                     : rawQuestions;
+                const fullQuestions = isLabExamMode(mode)
+                    ? nonPythonQuestions.filter(q => q.submodule === "lab_exam")
+                    : mode === "code_challenges"
+                        ? nonPythonQuestions
+                        : (() => {
+                            const regular = nonPythonQuestions.filter(q => q.submodule !== "lab_exam");
+                            return regular.length > 0 ? regular : nonPythonQuestions;
+                        })();
                 const selectedTopics = state.selectedTopics || State.currentSelectedTopics;
                 if (selectedTopics) {
                     questions = fullQuestions.filter(q => q.topics && q.topics.some(t => selectedTopics.includes(t)));
@@ -300,22 +311,29 @@ export const Navigation = {
                 } else if (mode === "code_challenges") {
                     const pool = rawQuestions.filter(q => q.question_type === "python_code");
                     questions = pool.length > 0 ? pool : rawQuestions;
-                } else if (mode === "practice") {
-                    const pool = fullQuestions.filter(q => q.label === "practice");
+                } else if (mode === "practice" || mode === "lab_exam_practice") {
+                    const pool = mode === "practice" ? fullQuestions.filter(q => q.label === "practice") : fullQuestions;
                     questions = (pool.length > 0 ? pool : fullQuestions).slice(0, 10);
-                } else if (mode === "six_easy") {
+                } else if (mode === "six_easy" || mode === "lab_exam_six_easy") {
                     questions = fullQuestions.filter(q => q.difficulty === "easy").slice(0, 6);
                 } else if (mode === "six_hard") {
                     questions = fullQuestions.filter(q => q.difficulty === "hard").slice(0, 6);
+                } else if (mode === "lab_exam_six_hard") {
+                    const hard = fullQuestions.filter(q => q.difficulty === "hard");
+                    const med = fullQuestions.filter(q => q.difficulty === "medium");
+                    const combined = [...hard, ...med];
+                    questions = (combined.length > 0 ? combined : fullQuestions).slice(0, 6);
                 } else if (mode === "exam") {
                     const pool = fullQuestions.filter(q => q.label === "exam");
                     questions = pool.length > 0 ? pool : fullQuestions;
+                } else if (mode === "lab_exam") {
+                    questions = fullQuestions;
                 } else {
                     questions = fullQuestions;
                 }
             }
 
-            if (mode === "exam") {
+            if (isTimedExamMode(mode)) {
                 State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (State.currentExamEndTime || Date.now() + 5 * 60 * 60 * 1000);
             }
         } else {
@@ -338,9 +356,17 @@ export const Navigation = {
             } else {
                 const rawQuestions = courseInfo ? (courseInfo.data || []) : [];
                 const hasPythonChallenges = rawQuestions.some(q => q.question_type === "python_code");
-                const allQuestions = (hasPythonChallenges && mode !== "code_challenges")
+                const nonPythonQuestions = (hasPythonChallenges && mode !== "code_challenges")
                     ? rawQuestions.filter(q => q.question_type !== "python_code")
                     : rawQuestions;
+                const allQuestions = isLabExamMode(mode)
+                    ? nonPythonQuestions.filter(q => q.submodule === "lab_exam")
+                    : mode === "code_challenges"
+                        ? nonPythonQuestions
+                        : (() => {
+                            const regular = nonPythonQuestions.filter(q => q.submodule !== "lab_exam");
+                            return regular.length > 0 ? regular : nonPythonQuestions;
+                        })();
                 
                 if (state && state.selectedTopics && state.selectedTopics.length > 0) {
                     const filtered = allQuestions.filter(q => q.topics && q.topics.some(t => state.selectedTopics.includes(t)));
@@ -350,11 +376,11 @@ export const Navigation = {
                 } else if (mode === "code_challenges") {
                     const codePool = rawQuestions.filter(q => q.question_type === "python_code");
                     questions = codePool.length > 0 ? codePool : rawQuestions;
-                } else if (mode === "practice") {
-                    const practicePool = allQuestions.filter(q => q.label === "practice");
+                } else if (mode === "practice" || mode === "lab_exam_practice") {
+                    const practicePool = mode === "practice" ? allQuestions.filter(q => q.label === "practice") : allQuestions;
                     const pool = practicePool.length > 0 ? practicePool : allQuestions;
                     questions = shuffle(pool).slice(0, 10);
-                } else if (mode === "six_easy") {
+                } else if (mode === "six_easy" || mode === "lab_exam_six_easy") {
                     const easyPool = allQuestions.filter(q => q.difficulty === "easy");
                     const pool = easyPool.length > 0 ? easyPool : allQuestions;
                     questions = shuffle(pool).slice(0, 6);
@@ -362,10 +388,18 @@ export const Navigation = {
                     const hardPool = allQuestions.filter(q => q.difficulty === "hard");
                     const pool = hardPool.length > 0 ? hardPool : allQuestions;
                     questions = shuffle(pool).slice(0, 6);
+                } else if (mode === "lab_exam_six_hard") {
+                    const hardPool = shuffle(allQuestions.filter(q => q.difficulty === "hard"));
+                    const medPool = shuffle(allQuestions.filter(q => q.difficulty === "medium"));
+                    const combined = [...hardPool, ...medPool];
+                    questions = (combined.length > 0 ? combined : shuffle(allQuestions)).slice(0, 6);
                 } else if (mode === "exam") {
                     const examPool = allQuestions.filter(q => q.label === "exam");
                     const pool = examPool.length > 0 ? examPool : allQuestions;
                     questions = shuffle(pool);
+                    State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (Date.now() + 5 * 60 * 60 * 1000);
+                } else if (mode === "lab_exam") {
+                    questions = shuffle(allQuestions);
                     State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (Date.now() + 5 * 60 * 60 * 1000);
                 } else {
                     questions = shuffle(allQuestions);
@@ -389,7 +423,7 @@ export const Navigation = {
         State.save();
         Renderer.renderQuiz();
 
-        if (mode === "exam") {
+        if (isTimedExamMode(mode)) {
             this.startExamTimer();
         } else {
             const timerDiv = document.getElementById("exam-timer");

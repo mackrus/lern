@@ -405,6 +405,37 @@
             height: auto;
         }
 
+        svg.typst-doc {
+            filter: none;
+            color: inherit;
+        }
+
+        svg.typst-doc .typst-text[fill="#000"],
+        svg.typst-doc .typst-text[fill="#000000"],
+        svg.typst-doc .typst-text[fill="black"] {
+            fill: currentColor;
+            --glyph_fill: currentColor;
+        }
+
+        svg.typst-doc .typst-text[stroke="#000"],
+        svg.typst-doc .typst-text[stroke="#000000"],
+        svg.typst-doc .typst-text[stroke="black"] {
+            stroke: currentColor;
+            --glyph_stroke: currentColor;
+        }
+
+        svg.typst-doc [fill="#000"],
+        svg.typst-doc [fill="#000000"],
+        svg.typst-doc [fill="black"] {
+            fill: currentColor;
+        }
+
+        svg.typst-doc [stroke="#000"],
+        svg.typst-doc [stroke="#000000"],
+        svg.typst-doc [stroke="black"] {
+            stroke: currentColor;
+        }
+
         #explanation {
             background: var(--prereq-bg);
             padding: 2rem;
@@ -1263,6 +1294,10 @@
                     <button id="mode-sandbox" class="alternative" style="display: none;">Playground</button>
                     <button id="mode-theory" class="alternative" style="display: none;">Theory</button>
                     <button id="mode-code-challenges" class="alternative" style="display: none;">Code challenges</button>
+                    <button id="mode-lab-exam" class="alternative mode-btn" style="display: none;">
+                        <span class="mode-title">Lab Exam Prep</span>
+                        <span class="mode-desc">Targeted practice and mock exam sessions for laboratory exam preparation.</span>
+                    </button>
                     <button id="mode-topic" class="alternative mode-btn">
                         <span class="mode-title">Topic Traversal</span>
                         <span class="mode-desc">Select specific subtopics to target your study.</span>
