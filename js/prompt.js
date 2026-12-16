@@ -166,3 +166,51 @@ export function buildTutorPrompt({
         "</problem_context>"
     ].join("\n");
 }
+
+export const AI_PROVIDERS = [
+    { id: "chatgpt", name: "ChatGPT", supportsQuery: true, baseUrl: "https://chatgpt.com/" },
+    { id: "claude", name: "Claude", supportsQuery: true, baseUrl: "https://claude.ai/new" },
+    { id: "gemini", name: "Gemini", supportsQuery: false, baseUrl: "https://gemini.google.com/app" },
+    { id: "perplexity", name: "Perplexity", supportsQuery: true, baseUrl: "https://www.perplexity.ai/search" },
+    { id: "grok", name: "Grok", supportsQuery: true, baseUrl: "https://grok.com/" }
+];
+
+/**
+ * Build a new-tab URL for an LLM provider with the prompt encoded in `?q=` when supported.
+ * Always keeps URL length within `maxEncodedLength` so browser/server limits aren't exceeded.
+ */
+export function buildAiProviderUrl(providerId, prompt, maxEncodedLength = 3500) {
+    const provider = AI_PROVIDERS.find(p => p.id === providerId);
+    if (!provider) return null;
+
+    if (!provider.supportsQuery || !prompt) {
+        return { url: provider.baseUrl, prefilled: false, truncated: false };
+    }
+
+    let encoded = encodeURIComponent(prompt);
+    let truncated = false;
+
+    if (encoded.length > maxEncodedLength) {
+        truncated = true;
+        const suffix = "\n...[truncated — full prompt copied to clipboard]";
+        const suffixEncoded = encodeURIComponent(suffix);
+        const budget = Math.max(0, maxEncodedLength - suffixEncoded.length);
+        let lo = 0;
+        let hi = prompt.length;
+        while (lo < hi) {
+            const mid = Math.ceil((lo + hi) / 2);
+            if (encodeURIComponent(prompt.slice(0, mid)).length <= budget) {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        encoded = encodeURIComponent(prompt.slice(0, lo) + suffix);
+    }
+
+    return {
+        url: `${provider.baseUrl}?q=${encoded}`,
+        prefilled: true,
+        truncated
+    };
+}

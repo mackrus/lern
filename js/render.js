@@ -383,6 +383,20 @@ export const Renderer = {
             copyPromptBtn.style.display = graded ? "none" : "block";
             copyPromptBtn.innerText = translate("copy_prompt");
         }
+
+        const askAiDropdown = document.getElementById("ask-ai-dropdown");
+        const askAiBtn = document.getElementById("ask-ai-btn");
+        const askAiMenu = document.getElementById("ask-ai-menu");
+        if (askAiDropdown) {
+            askAiDropdown.style.display = graded ? "none" : "inline-block";
+        }
+        if (askAiBtn) {
+            askAiBtn.innerText = translate("ask_ai");
+            askAiBtn.setAttribute("aria-expanded", "false");
+        }
+        if (askAiMenu) {
+            askAiMenu.hidden = true;
+        }
     },
 
     renderQuestionNavBar(currentIndex, total) {

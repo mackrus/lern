@@ -18,7 +18,7 @@ import {
     get_topic_stats_json
 } from "../pkg/lern.js";
 import { isNumericalQuestion } from "./math-evaluator.js";
-import { buildTutorPrompt } from "./prompt.js";
+import { buildTutorPrompt, AI_PROVIDERS, buildAiProviderUrl } from "./prompt.js";
 import { clearDb } from "./db.js";
 import { typstWasm } from "./typst-renderer.js";
 import { PythonIDE } from "./python-ide.js";
@@ -161,76 +161,81 @@ function attachGlobalEventListeners() {
         };
     }
 
+    const buildCurrentTutorPrompt = () => {
+        const isSe = State.currentCourse === "Växtkännedom (Svenska)";
+        const currentIndex = typeof get_current_question_index === "function" ? get_current_question_index() : 0;
+        const currentQuestion = (State.currentQuestionsList && State.currentQuestionsList[currentIndex]) || {
+            question_raw: get_current_question_raw()
+        };
+        const courseName = State.currentCourse || (isSe ? "Biologi" : "Physics");
+
+        const toggleAltBtn = document.getElementById("toggle-alt-btn");
+        const showAlternatives = !!(toggleAltBtn && toggleAltBtn.dataset.state === "shown");
+
+        // Collect WASM-shuffled alternatives
+        const count = typeof get_alternatives_count === "function" ? get_alternatives_count() : 0;
+        const displayedAlternatives = [];
+        for (let i = 0; i < count; i++) {
+            displayedAlternatives.push({
+                content_raw: get_alternative_raw(i),
+                content_html: get_alternative_html(i)
+            });
+        }
+
+        // Detect user's current attempt if any
+        let userAttempt = null;
+        const sel = typeof get_current_selection === "function" ? get_current_selection() : null;
+        if (PythonIDE.isPythonQuestion(currentQuestion)) {
+            const editorCode = PythonIDE.getCurrentEditorCode(currentQuestion.id);
+            const lastRes = PythonIDE.getLastOutput(currentQuestion.id);
+            const attemptParts = [];
+            if (editorCode && editorCode.trim() && editorCode.trim() !== (currentQuestion.starter_code || "").trim()) {
+                attemptParts.push("```python\n" + editorCode.trim() + "\n```");
+            }
+            if (lastRes) {
+                if (lastRes.error) {
+                    attemptParts.push(`Last execution error: ${lastRes.error}`);
+                } else {
+                    attemptParts.push(`Test status: Passed ${lastRes.passed_count}/${lastRes.total_count} tests`);
+                }
+                if (lastRes.stdout && lastRes.stdout.trim()) {
+                    attemptParts.push(`Stdout:\n${lastRes.stdout.trim()}`);
+                }
+            }
+            userAttempt = attemptParts.length > 0 ? attemptParts.join("\n\n") : null;
+        } else if (currentQuestion.is_text_input) {
+            const inputEl = document.getElementById("answer-input");
+            userAttempt = (inputEl && inputEl.value) || sel || null;
+        } else if (isNumericalQuestion(currentQuestion)) {
+            const numEl = document.getElementById("numerical-answer-input");
+            userAttempt = (numEl && numEl.value) || (State.numericalInputs && State.numericalInputs[currentQuestion.id]) || null;
+        } else if (showAlternatives && sel !== null && sel !== undefined && /^\d+$/.test(sel)) {
+            const idx = parseInt(sel, 10);
+            const labels = ["A", "B", "C", "D", "E", "F"];
+            const chosen = displayedAlternatives[idx];
+            if (chosen) {
+                const text = chosen.content_raw || chosen.content_html || "";
+                userAttempt = `Option ${labels[idx] || idx + 1}: ${text.trim()}`;
+            }
+        }
+
+        const prompt = buildTutorPrompt({
+            courseName,
+            question: currentQuestion,
+            isSe,
+            showAlternatives,
+            displayedAlternatives: displayedAlternatives.length > 0 ? displayedAlternatives : null,
+            userAttempt
+        });
+
+        return { prompt, isSe };
+    };
+
     const copyPromptBtn = document.getElementById("copy-prompt-btn");
     if (copyPromptBtn) {
         copyPromptBtn.onclick = async (e) => {
             e.preventDefault();
-            const isSe = State.currentCourse === "Växtkännedom (Svenska)";
-            const currentIndex = typeof get_current_question_index === "function" ? get_current_question_index() : 0;
-            const currentQuestion = (State.currentQuestionsList && State.currentQuestionsList[currentIndex]) || {
-                question_raw: get_current_question_raw()
-            };
-            const courseName = State.currentCourse || (isSe ? "Biologi" : "Physics");
-
-            const toggleAltBtn = document.getElementById("toggle-alt-btn");
-            const showAlternatives = !!(toggleAltBtn && toggleAltBtn.dataset.state === "shown");
-
-            // Collect WASM-shuffled alternatives
-            const count = typeof get_alternatives_count === "function" ? get_alternatives_count() : 0;
-            const displayedAlternatives = [];
-            for (let i = 0; i < count; i++) {
-                displayedAlternatives.push({
-                    content_raw: get_alternative_raw(i),
-                    content_html: get_alternative_html(i)
-                });
-            }
-
-            // Detect user's current attempt if any
-            let userAttempt = null;
-            const sel = typeof get_current_selection === "function" ? get_current_selection() : null;
-            if (PythonIDE.isPythonQuestion(currentQuestion)) {
-                const editorCode = PythonIDE.getCurrentEditorCode(currentQuestion.id);
-                const lastRes = PythonIDE.getLastOutput(currentQuestion.id);
-                const attemptParts = [];
-                if (editorCode && editorCode.trim() && editorCode.trim() !== (currentQuestion.starter_code || "").trim()) {
-                    attemptParts.push("```python\n" + editorCode.trim() + "\n```");
-                }
-                if (lastRes) {
-                    if (lastRes.error) {
-                        attemptParts.push(`Last execution error: ${lastRes.error}`);
-                    } else {
-                        attemptParts.push(`Test status: Passed ${lastRes.passed_count}/${lastRes.total_count} tests`);
-                    }
-                    if (lastRes.stdout && lastRes.stdout.trim()) {
-                        attemptParts.push(`Stdout:\n${lastRes.stdout.trim()}`);
-                    }
-                }
-                userAttempt = attemptParts.length > 0 ? attemptParts.join("\n\n") : null;
-            } else if (currentQuestion.is_text_input) {
-                const inputEl = document.getElementById("answer-input");
-                userAttempt = (inputEl && inputEl.value) || sel || null;
-            } else if (isNumericalQuestion(currentQuestion)) {
-                const numEl = document.getElementById("numerical-answer-input");
-                userAttempt = (numEl && numEl.value) || (State.numericalInputs && State.numericalInputs[currentQuestion.id]) || null;
-            } else if (showAlternatives && sel !== null && sel !== undefined && /^\d+$/.test(sel)) {
-                const idx = parseInt(sel, 10);
-                const labels = ["A", "B", "C", "D", "E", "F"];
-                const chosen = displayedAlternatives[idx];
-                if (chosen) {
-                    const text = chosen.content_raw || chosen.content_html || "";
-                    userAttempt = `Option ${labels[idx] || idx + 1}: ${text.trim()}`;
-                }
-            }
-
-            const prompt = buildTutorPrompt({
-                courseName,
-                question: currentQuestion,
-                isSe,
-                showAlternatives,
-                displayedAlternatives: displayedAlternatives.length > 0 ? displayedAlternatives : null,
-                userAttempt
-            });
-
+            const { prompt, isSe } = buildCurrentTutorPrompt();
             try {
                 await navigator.clipboard.writeText(prompt);
                 const btn = document.getElementById("copy-prompt-btn");
@@ -241,6 +246,97 @@ function attachGlobalEventListeners() {
                 console.error("Failed to copy:", err);
             }
         };
+    }
+
+    const askAiBtn = document.getElementById("ask-ai-btn");
+    const askAiMenu = document.getElementById("ask-ai-menu");
+    const askAiDropdown = document.getElementById("ask-ai-dropdown");
+    if (askAiBtn && askAiMenu && askAiDropdown) {
+        let askAiStatusTimer = null;
+
+        const closeAskAiMenu = () => {
+            askAiMenu.hidden = true;
+            askAiBtn.setAttribute("aria-expanded", "false");
+        };
+
+        const renderAskAiMenu = () => {
+            const isSe = State.currentCourse === "Växtkännedom (Svenska)";
+            askAiMenu.innerHTML = "";
+            AI_PROVIDERS.forEach(provider => {
+                const item = document.createElement("button");
+                item.type = "button";
+                item.className = "ask-ai-item";
+                item.setAttribute("role", "menuitem");
+
+                const nameSpan = document.createElement("span");
+                nameSpan.textContent = provider.name;
+
+                const hintSpan = document.createElement("span");
+                hintSpan.className = "ask-ai-item-hint";
+                hintSpan.textContent = translate(
+                    provider.supportsQuery ? "ask_ai_prefill_hint" : "ask_ai_paste_hint",
+                    isSe
+                );
+
+                item.appendChild(nameSpan);
+                item.appendChild(hintSpan);
+
+                item.onclick = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const { prompt, isSe: currentIsSe } = buildCurrentTutorPrompt();
+                    const target = buildAiProviderUrl(provider.id, prompt);
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(prompt).catch(err => {
+                            console.warn("Clipboard write failed:", err);
+                        });
+                    }
+
+                    if (target && target.url) {
+                        window.open(target.url, "_blank", "noopener,noreferrer");
+                    }
+
+                    closeAskAiMenu();
+                    if (askAiStatusTimer) clearTimeout(askAiStatusTimer);
+                    const statusKey = (target && target.prefilled && !target.truncated)
+                        ? "ask_ai_opened"
+                        : "ask_ai_copied_paste";
+                    askAiBtn.innerText = translate(statusKey, currentIsSe).replace("{provider}", provider.name);
+                    askAiStatusTimer = setTimeout(() => {
+                        askAiBtn.innerText = translate("ask_ai", currentIsSe);
+                    }, 2500);
+                };
+
+                askAiMenu.appendChild(item);
+            });
+        };
+
+        askAiBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const opening = askAiMenu.hidden;
+            if (opening) {
+                renderAskAiMenu();
+                askAiMenu.hidden = false;
+                askAiBtn.setAttribute("aria-expanded", "true");
+            } else {
+                closeAskAiMenu();
+            }
+        };
+
+        document.addEventListener("click", (e) => {
+            if (!askAiMenu.hidden && !askAiDropdown.contains(e.target)) {
+                closeAskAiMenu();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !askAiMenu.hidden) {
+                closeAskAiMenu();
+                askAiBtn.focus();
+            }
+        });
     }
 
     const prereqBtn = document.getElementById("prereq-btn");
