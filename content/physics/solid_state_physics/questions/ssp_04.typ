@@ -23,7 +23,7 @@ Taking the arithmetic mean of $a$ over many peaks eliminates a constant $2 theta
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-The $K alpha_1 / K alpha_2$ doublet is resolved best at very low angles ($theta < 5 degree$).
+The $K alpha_1 slash K alpha_2$ doublet is resolved best at very low angles ($theta < 5 degree$).
 
 #expl_page(include "../explanations/ssp_04.typ")
 #formulae_page(include "../formulae/ssp_04.typ")

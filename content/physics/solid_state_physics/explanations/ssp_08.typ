@@ -3,7 +3,7 @@
 #set text(size: i_size)
 Explanation:
 
-Neglecting the tiny thermal expansion of the sample geometry, resistance scales directly with resistivity ($R = rho L / A$), so the ratio $rho(T) / rho(T_0)$ equals $R(T) / R(T_0)$:
+Neglecting the tiny thermal expansion of the sample geometry, resistance scales directly with resistivity ($R = (rho L) / A$), so the ratio $rho(T) / rho(T_0)$ equals $R(T) / R(T_0)$:
 $ R(T) = R(T_0)[1 + alpha(T - T_0)]. $
 
 Solving for the temperature coefficient of resistivity $alpha$:
