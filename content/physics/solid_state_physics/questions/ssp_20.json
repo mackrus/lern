@@ -1,0 +1,29 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 1: X-ray Powder Diffraction",
+    "topics": [
+        "Lab 1: X-ray Powder Diffraction",
+        "X-ray Diffraction",
+        "Spectral Doublet",
+        "Bragg's Law"
+    ],
+    "references": [
+        {
+            "book": "Lab 1 Manual: X-ray Powder Diffraction",
+            "chapter": "1.1 & 1.6",
+            "topic": "Resolution of the Kα1 / Kα2 doublet at high angles"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.4 & 3.7",
+            "topic": "Bragg Condition & Experimental Resolution"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}

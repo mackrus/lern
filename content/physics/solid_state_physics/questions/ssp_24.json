@@ -1,0 +1,29 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "Lab 3: Hall Effect (Ge)",
+    "topics": [
+        "Lab 3: Hall Effect (Ge)",
+        "Hall Effect",
+        "Hall Mobility",
+        "Resistivity"
+    ],
+    "references": [
+        {
+            "book": "Lab 3 Manual: Hall Effect (Ge)",
+            "chapter": "3.3 & 3.6",
+            "topic": "Resistivity and Hall mobility extraction"
+        },
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "12.5 & Panel XIV",
+            "topic": "Conductivity of Semiconductors & The Hall Effect"
+        }
+    ],
+    "difficulty": "medium",
+    "submodule": "lab_exam"
+}
