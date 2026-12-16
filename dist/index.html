@@ -436,6 +436,69 @@
             stroke: currentColor;
         }
 
+        .prompt-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-left: auto;
+        }
+
+        .ask-ai-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .ask-ai-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 0.35rem);
+            min-width: 12.5rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            padding: 0.25rem 0;
+        }
+
+        .ask-ai-menu[hidden] {
+            display: none;
+        }
+
+        .ask-ai-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+            margin: 0;
+            padding: 0.55rem 0.9rem;
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            background: transparent;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        .ask-ai-item::after {
+            display: none;
+        }
+
+        .ask-ai-item:hover,
+        .ask-ai-item:focus-visible {
+            background: var(--hover-color);
+            color: var(--accent-color);
+            outline: none;
+        }
+
+        .ask-ai-item-hint {
+            font-size: 0.72rem;
+            opacity: 0.55;
+            white-space: nowrap;
+        }
+
         #explanation {
             background: var(--prereq-bg);
             padding: 2rem;
@@ -1353,7 +1416,13 @@
                     <div class="controls-container" style="display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-bottom: 2rem; align-items: center;">
                         <button id="prereq-btn" style="display: none; margin: 0; font-size: 1.2rem; font-weight: bold;">Show Study Guide</button>
                         <button id="show-solution-btn" style="display: none; margin: 0; font-size: 1.2rem; font-weight: bold;">Show Solution</button>
-                        <button id="copy-prompt-btn" style="margin: 0; margin-left: auto; font-size: 0.85rem; opacity: 0.6; letter-spacing: 0.02em;">Copy as Prompt</button>
+                        <div class="prompt-actions">
+                            <button id="copy-prompt-btn" style="margin: 0; font-size: 0.85rem; opacity: 0.6; letter-spacing: 0.02em;">Copy as Prompt</button>
+                            <div class="ask-ai-dropdown" id="ask-ai-dropdown">
+                                <button id="ask-ai-btn" type="button" aria-haspopup="menu" aria-expanded="false" style="margin: 0; font-size: 0.85rem; opacity: 0.75; letter-spacing: 0.02em;">Ask AI ▾</button>
+                                <div id="ask-ai-menu" class="ask-ai-menu" role="menu" hidden></div>
+                            </div>
+                        </div>
                     </div>
                     <div id="prerequisites" style="display: none;"></div>
 

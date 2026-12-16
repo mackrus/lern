@@ -3,7 +3,7 @@
  */
 
 import assert from "node:assert/strict";
-import { buildTutorPrompt } from "../dist/js/prompt.js";
+import { buildTutorPrompt, AI_PROVIDERS, buildAiProviderUrl } from "../dist/js/prompt.js";
 
 console.log("Running Copy as Prompt tests...");
 
@@ -109,5 +109,40 @@ assert(!swedishPrompt.includes(sampleBioQ.explanation_raw), "Swedish prompt MUST
 assert(swedishPrompt.includes("Avslöja ALDRIG det slutgiltiga svaret"), "Must instruct AI not to reveal final answer in Swedish");
 assert(swedishPrompt.includes("A) Silvergran (Abies alba)"), "Must list option A when shown");
 assert(swedishPrompt.includes("B) Tall (Pinus sylvestris)"), "Must list option B when shown");
+
+// 5. Ask AI provider URLs
+assert(AI_PROVIDERS.length >= 5, "Must expose popular AI providers");
+
+const chatgpt = buildAiProviderUrl("chatgpt", hiddenAltsPrompt);
+assert.equal(chatgpt.prefilled, true);
+assert.equal(chatgpt.truncated, false);
+assert(chatgpt.url.startsWith("https://chatgpt.com/?q="), "ChatGPT URL must use ?q=");
+assert.equal(decodeURIComponent(chatgpt.url.split("?q=")[1]), hiddenAltsPrompt);
+
+const claude = buildAiProviderUrl("claude", hiddenAltsPrompt);
+assert.equal(claude.prefilled, true);
+assert(claude.url.startsWith("https://claude.ai/new?q="), "Claude URL must use /new?q=");
+
+const perplexity = buildAiProviderUrl("perplexity", hiddenAltsPrompt);
+assert.equal(perplexity.prefilled, true);
+assert(perplexity.url.startsWith("https://www.perplexity.ai/search?q="));
+
+const grok = buildAiProviderUrl("grok", hiddenAltsPrompt);
+assert.equal(grok.prefilled, true);
+assert(grok.url.startsWith("https://grok.com/?q="));
+
+const gemini = buildAiProviderUrl("gemini", hiddenAltsPrompt);
+assert.equal(gemini.prefilled, false);
+assert.equal(gemini.truncated, false);
+assert.equal(gemini.url, "https://gemini.google.com/app", "Gemini URL must open /app without ?q=");
+
+const longPrompt = "A".repeat(5000);
+const truncated = buildAiProviderUrl("chatgpt", longPrompt, 500);
+assert.equal(truncated.prefilled, true);
+assert.equal(truncated.truncated, true);
+assert(truncated.url.split("?q=")[1].length <= 500, "Truncated query must respect maxEncodedLength");
+assert(decodeURIComponent(truncated.url.split("?q=")[1]).includes("copied to clipboard"));
+
+assert.equal(buildAiProviderUrl("unknown_provider", "hi"), null);
 
 console.log("✓ All Copy as Prompt tests passed successfully!");
