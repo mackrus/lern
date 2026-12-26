@@ -1,6 +1,6 @@
 import init from "../pkg/lern.js";
 import { State } from "./state.js";
-import { UI, translate } from "./ui.js";
+import { UI, translate, attachTwoStepConfirm } from "./ui.js";
 import { Navigation } from "./navigation.js";
 import { Renderer } from "./render.js";
 import { Biology } from "./biology.js";
@@ -62,7 +62,13 @@ async function run() {
             }
         }
 
-        if (lastCourseExists) {
+        const hasRouteHash = typeof window !== "undefined"
+            && window.location
+            && window.location.hash
+            && window.location.hash !== "#menu";
+        if (hasRouteHash) {
+            await Navigation.handleHashChange();
+        } else if (lastCourseExists) {
             UI.updateCourseTheme(lastCategory);
             const state = await State.loadAsync(lastCourse);
             if (state) {
@@ -157,8 +163,9 @@ function attachGlobalEventListeners() {
 
     const purgeBtn = document.getElementById("purge-storage-btn");
     if (purgeBtn) {
-        purgeBtn.onclick = async () => {
-            if (confirm("Purge ALL data?")) {
+        attachTwoStepConfirm(purgeBtn, {
+            confirmLabel: "Click again to purge",
+            onConfirm: async () => {
                 typstWasm.cache.clear();
                 await clearDb();
                 const keysToRemove = [];
@@ -173,8 +180,8 @@ function attachGlobalEventListeners() {
                 State.pythonTestResults = {};
                 await UI.updateStorageUsage();
                 Navigation.showMenu();
-            }
-        };
+            },
+        });
     }
 
     const buildCurrentTutorPrompt = () => {
@@ -378,6 +385,9 @@ function attachGlobalEventListeners() {
 
 function startApp() {
     attachGlobalEventListeners();
+    if (typeof window !== "undefined") {
+        window.addEventListener("hashchange", () => Navigation.handleHashChange());
+    }
     run();
 }
 

@@ -2,6 +2,36 @@ import { State } from "./state.js";
 import { ThemeManager } from "./theme.js";
 import { getDbPayloadSize } from "./db.js";
 
+export function attachTwoStepConfirm(button, { confirmLabel = "Confirm?", onConfirm, timeoutMs = 3500 } = {}) {
+    if (!button) return;
+    let armed = false;
+    let timer = null;
+    const originalText = button.innerText;
+
+    const reset = () => {
+        armed = false;
+        if (timer) {
+            clearTimeout(timer);
+            timer = null;
+        }
+        button.classList?.remove("confirm-armed");
+        button.innerText = originalText;
+    };
+
+    button.onclick = (e) => {
+        if (e?.stopPropagation) e.stopPropagation();
+        if (!armed) {
+            armed = true;
+            button.classList?.add("confirm-armed");
+            button.innerText = confirmLabel;
+            timer = setTimeout(reset, timeoutMs);
+            return;
+        }
+        reset();
+        if (typeof onConfirm === "function") onConfirm(e);
+    };
+}
+
 export function translate(key, isSwedish) {
     if (isSwedish === undefined) {
         isSwedish = State.currentCourse === "Växtkännedom (Svenska)";
