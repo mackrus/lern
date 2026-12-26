@@ -1,5 +1,5 @@
 import { State } from "./state.js";
-import { UI, translate } from "./ui.js";
+import { UI, translate, attachTwoStepConfirm } from "./ui.js";
 import { Renderer } from "./render.js";
 import { escapeHtml } from "./html.js";
 import {
@@ -18,6 +18,65 @@ import {
 } from "../pkg/lern.js";
 
 export const Navigation = {
+    _isApplyingHash: false,
+
+    syncHash(hash) {
+        if (typeof window === "undefined" || !window.location) return;
+        if (this._isApplyingHash) return;
+        if (window.location.hash !== hash) {
+            window.location.hash = hash;
+        }
+    },
+
+    async handleHashChange() {
+        if (typeof window === "undefined" || !window.location) return false;
+        const raw = (window.location.hash || "").replace(/^#/, "");
+        if (!raw || raw === "menu") {
+            this._isApplyingHash = true;
+            try {
+                this.showMenu();
+            } finally {
+                this._isApplyingHash = false;
+            }
+            return true;
+        }
+
+        const parts = raw.split("/").map(p => {
+            try {
+                return decodeURIComponent(p);
+            } catch {
+                return p;
+            }
+        });
+        const [route, category, course, mode] = parts;
+
+        this._isApplyingHash = true;
+        try {
+            if (route === "category" && category && State.coursesData?.[category]) {
+                this.showCategoryCourses(category);
+                return true;
+            }
+            if (route === "course" && category && course && State.coursesData?.[category]?.[course]) {
+                State.currentCategory = category;
+                await State.loadCourseData(category, course);
+                this.showModeSelection(course);
+                return true;
+            }
+            if (route === "quiz" && category && course && mode && State.coursesData?.[category]?.[course]) {
+                State.currentCategory = category;
+                await State.loadCourseData(category, course);
+                const saved = await State.loadAsync(course);
+                const state = saved && saved.mode === mode ? saved : null;
+                this.startQuiz(course, mode, state);
+                return true;
+            }
+            this.showMenu();
+            return true;
+        } finally {
+            this._isApplyingHash = false;
+        }
+    },
+
     hideAllSections() {
         const sections = [
             "menu", 
@@ -55,6 +114,7 @@ export const Navigation = {
 
         UI.updateStorageUsage();
         this.renderCourseList();
+        this.syncHash("#menu");
         window.scrollTo(0, 0);
     },
 
@@ -144,11 +204,24 @@ export const Navigation = {
             }
 
             btn.onclick = async () => {
+                if (btn.disabled) return;
+                btn.disabled = true;
+                const prevOpacity = btn.style.opacity;
+                const titleEl = btn.querySelector?.(".mode-title");
+                const prevTitleText = titleEl ? titleEl.innerText : btn.innerText;
+                btn.style.opacity = "0.6";
+                if (titleEl) titleEl.innerText = `${prevTitleText} · Loading…`;
+                else btn.innerText = `${prevTitleText} · Loading…`;
                 try {
                     await State.loadCourseData(categoryName, courseName);
                 } catch (err) {
                     console.error("Failed to load course:", err);
                     return;
+                } finally {
+                    btn.disabled = false;
+                    btn.style.opacity = prevOpacity;
+                    if (titleEl) titleEl.innerText = prevTitleText;
+                    else btn.innerText = prevTitleText;
                 }
                 const resolvedProgress = progress || await State.loadAsync(courseName);
                 const resumeInProgress = resolvedProgress && !resolvedProgress.graded;
@@ -178,20 +251,22 @@ export const Navigation = {
                 const resetBtn = document.createElement("button");
                 resetBtn.className = "alternative";
                 resetBtn.style.width = "auto";
-                resetBtn.innerHTML = "↺";
-                resetBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    if (confirm(translate("confirm_reset_progress", isSe).replace("{course}", courseName))) {
+                resetBtn.innerText = "↺";
+                resetBtn.title = isSe ? "Återställ framsteg" : "Reset progress";
+                attachTwoStepConfirm(resetBtn, {
+                    confirmLabel: isSe ? "Återställ?" : "Reset?",
+                    onConfirm: () => {
                         State.clear(courseName);
                         this.showCategoryCourses(categoryName);
-                    }
-                };
+                    },
+                });
                 row.appendChild(resetBtn);
             }
 
             container.appendChild(row);
             list.appendChild(container);
         }
+        this.syncHash(`#category/${encodeURIComponent(categoryName)}`);
         window.scrollTo(0, 0);
     },
 
@@ -213,6 +288,9 @@ export const Navigation = {
         this.hideAllSections();
 
         const { courseInfo } = findCourseInfo(State.coursesData, courseName, categoryName);
+        if (categoryName) {
+            this.syncHash(`#course/${encodeURIComponent(categoryName)}/${encodeURIComponent(courseName)}`);
+        }
         if (isFlexibleCourse(courseInfo, categoryName)) {
             this.renderBiologyModeSelector(courseName);
         } else {
@@ -436,12 +514,16 @@ export const Navigation = {
         State.save();
         Renderer.renderQuiz();
 
-        if (isTimedExamMode(mode)) {
+        if (isTimedExamMode(mode, courseInfo, courseInfo?.data)) {
             this.startExamTimer();
         } else {
             const timerDiv = document.getElementById("exam-timer");
             if (timerDiv) timerDiv.style.display = "none";
             if (State.examTimerInterval) clearInterval(State.examTimerInterval);
+        }
+
+        if (categoryName) {
+            this.syncHash(`#quiz/${encodeURIComponent(categoryName)}/${encodeURIComponent(courseName)}/${encodeURIComponent(mode)}`);
         }
     },
 
@@ -520,12 +602,13 @@ export const Navigation = {
             modal.style.display = "none";
             document.body.style.overflow = "auto";
         };
-        resetBtn.onclick = () => {
-            if (confirm(translate("confirm_reset_stats", isSe).replace("{course}", courseName))) {
+        attachTwoStepConfirm(resetBtn, {
+            confirmLabel: isSe ? "Klicka igen för att nollställa" : "Click again to reset stats",
+            onConfirm: () => {
                 State.resetCumulativeStats(courseName);
                 this.showCumulativeStatsView(courseName);
-            }
-        };
+            },
+        });
     },
 
     renderBiologyModeSelector(courseName) {

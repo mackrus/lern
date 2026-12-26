@@ -228,9 +228,15 @@ body {
             background: var(--surface-color);
             padding: 2.5rem;
             border-radius: 0px; /* Minimalist sharp edges or subtle radius */
-            transition: background-color 0.3s;
+            transition: background-color 0.3s, opacity 0.14s ease;
             font-size: calc(1.25rem * var(--question-font-scale, 1));
             line-height: 1.6;
+        }
+
+        .confirm-armed {
+            font-weight: bold;
+            border-color: #ff4444 !important;
+            color: #ff4444 !important;
         }
 
         #question div, #question p, #question span {

@@ -437,10 +437,23 @@ export const Renderer = {
         const questionDiv = document.getElementById("question");
         const token = ++this.questionRenderToken;
         if (currentQuestion && currentQuestion.question_raw) {
-            questionDiv.innerText = "Rendering…";
+            const hasRenderedContent = questionDiv.innerHTML && !questionDiv.innerHTML.includes("Loading...") && questionDiv.innerText !== "Rendering…";
+            if (hasRenderedContent) {
+                if (questionDiv.offsetHeight > 0) {
+                    questionDiv.style.minHeight = `${questionDiv.offsetHeight}px`;
+                }
+                questionDiv.style.opacity = "0.35";
+            } else {
+                questionDiv.innerText = "Rendering…";
+                questionDiv.style.opacity = "1";
+            }
         } else if (currentQuestion && currentQuestion.question_html) {
+            questionDiv.style.minHeight = "";
+            questionDiv.style.opacity = "1";
             questionDiv.innerHTML = currentQuestion.question_html;
         } else {
+            questionDiv.style.minHeight = "";
+            questionDiv.style.opacity = "1";
             questionDiv.innerHTML = get_current_question_html();
         }
 
@@ -448,6 +461,8 @@ export const Renderer = {
         if (typstWasm.enabled && currentQuestion && currentQuestion.question_raw) {
             typstWasm.compile(currentQuestion.question_raw, "question").then(result => {
                 if (this.questionRenderToken !== token) return;
+                questionDiv.style.minHeight = "";
+                questionDiv.style.opacity = "1";
                 if (result && result.svg) {
                     questionDiv.innerHTML = result.svg;
                     UI.fixSvgs();
@@ -456,6 +471,8 @@ export const Renderer = {
                 }
             }).catch(() => {
                 if (this.questionRenderToken !== token) return;
+                questionDiv.style.minHeight = "";
+                questionDiv.style.opacity = "1";
                 questionDiv.innerText = "Rendering unavailable";
             });
         }

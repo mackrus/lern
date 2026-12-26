@@ -100,7 +100,11 @@ export const ThemeManager = {
         const body = document.body;
 
         const savedTheme = localStorage.getItem("theme");
-        if (savedTheme === "light") {
+        const prefersLight = !savedTheme
+            && typeof window !== "undefined"
+            && typeof window.matchMedia === "function"
+            && window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (savedTheme === "light" || prefersLight) {
             body.classList.add("light-mode");
             if (icon) icon.innerText = "☀️";
         } else {
