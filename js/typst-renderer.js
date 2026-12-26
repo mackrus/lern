@@ -1,6 +1,7 @@
 import { $typst, TypstSnippet } from "./typst.bundle.js";
 import { LruCache } from "./lru-cache.js";
 import { getSvgFromDb, saveSvgToDb } from "./db.js";
+import { TYPST_PREAMBLE } from "./typst-preamble.js";
 
 const localFonts = [
     ...[
@@ -91,14 +92,7 @@ class TypstWasmEngine {
         let header = [
             '#set text(font: "Libertinus Serif")',
             '#show math.equation: set text(font: "NewComputerModernMath")',
-            '#let list_style = (indent: 1em, body-indent: 0.5em, spacing: 1.2em)',
-            '#let CO = $upright("CO")$',
-            '#let CH = $upright("CH")$',
-            '#let CaCO = $upright("CaCO")$',
-            '#let HCO = $upright("HCO")$',
-            '#let N_2O = $upright("N")_2 upright("O")$',
-            '#let H_2CO = $upright("H")_2 upright("CO")$',
-            '#let H_2O = $upright("H")_2 upright("O")$',
+            TYPST_PREAMBLE,
             ''
         ].join('\n');
 

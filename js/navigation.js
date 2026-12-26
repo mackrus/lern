@@ -1,6 +1,13 @@
 import { State } from "./state.js";
 import { UI, translate } from "./ui.js";
 import { Renderer } from "./render.js";
+import { escapeHtml } from "./html.js";
+import {
+    findCourseInfo,
+    getSubmoduleIds,
+    resolveSubmoduleForMode,
+    isFlexibleCourse,
+} from "./course-meta.js";
 import { 
     init_quiz, 
     restore_quiz_state,
@@ -98,7 +105,7 @@ export const Navigation = {
         header.style.marginBottom = "2rem";
         header.innerHTML = `
             <button id="back-to-categories">← Back</button>
-            <h1 style="margin: 0; padding-left: 1rem;">${categoryName}</h1>
+            <h1 style="margin: 0; padding-left: 1rem;">${escapeHtml(categoryName)}</h1>
         `;
         list.appendChild(header);
 
@@ -129,16 +136,24 @@ export const Navigation = {
             if (courseInfo.description) {
                 btn.classList.add("mode-btn");
                 btn.innerHTML = `
-                    <span class="mode-title">${courseName}${badgeText}</span>
-                    <span class="mode-desc">${courseInfo.description}</span>
+                    <span class="mode-title">${escapeHtml(courseName)}${escapeHtml(badgeText)}</span>
+                    <span class="mode-desc">${escapeHtml(courseInfo.description)}</span>
                 `;
             } else {
                 btn.innerText = courseName + badgeText;
             }
 
-            btn.onclick = () => {
-                if (isInProgress && categoryName !== "Programming") {
-                    this.startQuiz(courseName, progress.mode, progress);
+            btn.onclick = async () => {
+                try {
+                    await State.loadCourseData(categoryName, courseName);
+                } catch (err) {
+                    console.error("Failed to load course:", err);
+                    return;
+                }
+                const resolvedProgress = progress || await State.loadAsync(courseName);
+                const resumeInProgress = resolvedProgress && !resolvedProgress.graded;
+                if (resumeInProgress && categoryName !== "Programming") {
+                    this.startQuiz(courseName, resolvedProgress.mode, resolvedProgress);
                 } else {
                     this.showModeSelection(courseName);
                 }
@@ -197,7 +212,8 @@ export const Navigation = {
         UI.updateCourseTheme(categoryName || courseName);
         this.hideAllSections();
 
-        if (categoryName && categoryName.toLowerCase().includes("biology")) {
+        const { courseInfo } = findCourseInfo(State.coursesData, courseName, categoryName);
+        if (isFlexibleCourse(courseInfo, categoryName)) {
             this.renderBiologyModeSelector(courseName);
         } else {
             this.renderPhysicsModeSelector(courseName);
@@ -205,8 +221,19 @@ export const Navigation = {
     },
 
     startQuiz(courseName, mode, state = null) {
-        const isLabExamMode = (m) => typeof m === "string" && m.startsWith("lab_exam");
-        const isTimedExamMode = (m) => m === "exam" || m === "lab_exam";
+        const isTimedExamMode = (m, info, qs) => {
+            if (m === "exam") return true;
+            const sub = resolveSubmoduleForMode(m, info, qs);
+            return !!(sub && m === sub.id);
+        };
+        const filterForSubmodule = (nonPy, m, info) => {
+            const sub = resolveSubmoduleForMode(m, info, nonPy);
+            if (sub) return nonPy.filter(q => q.submodule === sub.id);
+            if (m === "code_challenges") return nonPy;
+            const subIds = getSubmoduleIds(info, nonPy);
+            const regular = nonPy.filter(q => !subIds.has(q.submodule));
+            return regular.length > 0 ? regular : nonPy;
+        };
 
         State.currentCourse = courseName;
         State.currentMode = mode;
@@ -229,7 +256,7 @@ export const Navigation = {
             State.pythonTestResults = {};
             State.currentBioParams = (state && state.bioParams) ? state.bioParams : null;
             State.currentSelectedTopics = (state && state.selectedTopics) ? state.selectedTopics : null;
-            State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (isTimedExamMode(mode) ? Date.now() + 5 * 60 * 60 * 1000 : null);
+            State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (mode === "exam" || mode === "lab_exam" ? Date.now() + 5 * 60 * 60 * 1000 : null);
             localStorage.removeItem(`lern_progress_${courseName}`);
         }
 
@@ -260,7 +287,7 @@ export const Navigation = {
         if (isRestoring) {
             // RESTORE existing quiz state without re-randomizing
             if (state.questions && state.questions.length > 0) {
-                if (categoryName === "Biology") {
+                if (isFlexibleCourse(courseInfo, categoryName)) {
                     if (typeof state.questions[0] === "number") {
                         const bioParams = state.bioParams || State.currentBioParams;
                         const courseData = courseInfo ? (courseInfo.data || []).map((plant, idx) => ({ ...plant, index: idx })) : [];
@@ -295,14 +322,7 @@ export const Navigation = {
                 const nonPythonQuestions = (hasPythonChallenges && mode !== "code_challenges")
                     ? rawQuestions.filter(q => q.question_type !== "python_code")
                     : rawQuestions;
-                const fullQuestions = isLabExamMode(mode)
-                    ? nonPythonQuestions.filter(q => q.submodule === "lab_exam")
-                    : mode === "code_challenges"
-                        ? nonPythonQuestions
-                        : (() => {
-                            const regular = nonPythonQuestions.filter(q => q.submodule !== "lab_exam");
-                            return regular.length > 0 ? regular : nonPythonQuestions;
-                        })();
+                const fullQuestions = filterForSubmodule(nonPythonQuestions, mode, courseInfo);
                 const selectedTopics = state.selectedTopics || State.currentSelectedTopics;
                 if (selectedTopics) {
                     questions = fullQuestions.filter(q => q.topics && q.topics.some(t => selectedTopics.includes(t)));
@@ -333,7 +353,7 @@ export const Navigation = {
                 }
             }
 
-            if (isTimedExamMode(mode)) {
+            if (isTimedExamMode(mode, courseInfo, courseInfo?.data)) {
                 State.currentExamEndTime = (state && state.examEndTime) ? state.examEndTime : (State.currentExamEndTime || Date.now() + 5 * 60 * 60 * 1000);
             }
         } else {
@@ -347,7 +367,7 @@ export const Navigation = {
                 return copy;
             };
 
-            if (categoryName === "Biology") {
+            if (isFlexibleCourse(courseInfo, categoryName)) {
                 if (state && state.questions) {
                     questions = state.questions;
                 } else {
@@ -359,14 +379,7 @@ export const Navigation = {
                 const nonPythonQuestions = (hasPythonChallenges && mode !== "code_challenges")
                     ? rawQuestions.filter(q => q.question_type !== "python_code")
                     : rawQuestions;
-                const allQuestions = isLabExamMode(mode)
-                    ? nonPythonQuestions.filter(q => q.submodule === "lab_exam")
-                    : mode === "code_challenges"
-                        ? nonPythonQuestions
-                        : (() => {
-                            const regular = nonPythonQuestions.filter(q => q.submodule !== "lab_exam");
-                            return regular.length > 0 ? regular : nonPythonQuestions;
-                        })();
+                const allQuestions = filterForSubmodule(nonPythonQuestions, mode, courseInfo);
                 
                 if (state && state.selectedTopics && state.selectedTopics.length > 0) {
                     const filtered = allQuestions.filter(q => q.topics && q.topics.some(t => state.selectedTopics.includes(t)));
@@ -492,7 +505,7 @@ export const Navigation = {
                 const row = document.createElement("div");
                 row.className = "stat-row";
                 row.innerHTML = `
-                    <div class="stat-header"><span>${topic}</span><span>${data.correct}/${data.total} (${p}%)</span></div>
+                    <div class="stat-header"><span>${escapeHtml(topic)}</span><span>${data.correct}/${data.total} (${p}%)</span></div>
                     <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: ${p}%"></div></div>
                 `;
                 list.appendChild(row);

@@ -1,0 +1,2 @@
+// Auto-generated from content/preamble.typ by generate_questions.py
+export const TYPST_PREAMBLE = "// Shared Typst preamble definitions (single source of truth for CLI, WASM, and tests)\n#let list_style = (\n  indent: 1em,\n  body-indent: 0.5em,\n  spacing: 1.2em,\n)\n\n// Chemical compound shorthand\n#let CO = $upright(\"CO\")$\n#let CH = $upright(\"CH\")$\n#let CaCO = $upright(\"CaCO\")$\n#let HCO = $upright(\"HCO\")$\n#let N_2O = $upright(\"N\")_2 upright(\"O\")$\n#let H_2CO = $upright(\"H\")_2 upright(\"CO\")$\n#let H_2O = $upright(\"H\")_2 upright(\"O\")$";

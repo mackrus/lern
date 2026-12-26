@@ -1,4 +1,5 @@
 import { State } from "./state.js";
+import { escapeHtml } from "./html.js";
 import {
     select_answer,
     get_current_question_index,
@@ -235,6 +236,21 @@ let vimClipboardConfigured = false;
 let vimKeymapsConfigured = false;
 let currentRunHandler = null;
 
+function terminateWorker(reason) {
+    if (worker) {
+        try {
+            worker.terminate();
+        } catch {}
+        worker = null;
+    }
+    const err = new Error(reason || "Python Worker terminated");
+    for (const [id, entry] of pendingMessages.entries()) {
+        if (entry.timer) clearTimeout(entry.timer);
+        pendingMessages.delete(id);
+        entry.reject(err);
+    }
+}
+
 function getWorker() {
     if (!worker) {
         worker = new Worker("./js/python-worker.js", { type: "module" });
@@ -242,6 +258,7 @@ function getWorker() {
             const { id, type, payload, error } = e.data || {};
             const entry = pendingMessages.get(id);
             if (!entry) return;
+            if (entry.timer) clearTimeout(entry.timer);
             pendingMessages.delete(id);
             if (type === "ERROR") {
                 entry.reject(new Error(error || "Python Worker error"));
@@ -251,15 +268,21 @@ function getWorker() {
         };
         worker.onerror = (err) => {
             console.error("Python Worker error:", err);
+            terminateWorker(err?.message || "Python Worker crashed");
         };
     }
     return worker;
 }
 
-function sendWorkerRequest(type, data = {}) {
+function sendWorkerRequest(type, data = {}, timeoutMs = 8000) {
     return new Promise((resolve, reject) => {
         const id = nextMsgId++;
-        pendingMessages.set(id, { resolve, reject });
+        const timer = timeoutMs > 0
+            ? setTimeout(() => {
+                terminateWorker(`Execution timed out (${(timeoutMs / 1000).toFixed(0)}s limit)`);
+            }, timeoutMs)
+            : null;
+        pendingMessages.set(id, { resolve, reject, timer });
         getWorker().postMessage({ id, type, ...data });
     });
 }
@@ -298,23 +321,29 @@ async function ensureMonacoAndVimLoaded() {
         monacoLoadPromise = (async () => {
             try {
                 if (!window.monaco) {
-                    await loadScript("https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js");
+                    await loadScript("./vendor/monaco/vs/loader.js");
                     await new Promise((resolve, reject) => {
                         if (!window.require) {
                             reject(new Error("AMD require not available"));
                             return;
                         }
                         window.require.config({
-                            paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs" }
+                            paths: { vs: "./vendor/monaco/vs" }
                         });
                         window.require(["vs/editor/editor.main"], () => resolve(), (err) => reject(err));
                     });
                 }
                 if (!window.MonacoVim) {
-                    const res = await fetch("./js/monaco-vim.js");
-                    const code = await res.text();
-                    const fn = new Function("exports", "module", "require", "define", "self", "window", code);
-                    fn(undefined, undefined, undefined, undefined, window, window);
+                    if (window.define && window.define.amd && window.require) {
+                        await new Promise((resolve, reject) => {
+                            window.require(["./js/monaco-vim.js"], (mod) => {
+                                if (mod && !window.MonacoVim) window.MonacoVim = mod;
+                                resolve();
+                            }, (err) => reject(err));
+                        });
+                    } else {
+                        await loadScript("./js/monaco-vim.js");
+                    }
                 }
                 return Boolean(window.monaco && window.MonacoVim);
             } catch (err) {
@@ -753,7 +782,7 @@ export const PythonIDE = {
                 row.innerHTML = `
                     <span class="py-test-icon">○</span>
                     <div class="py-test-info">
-                        <div class="py-test-label">Test ${idx + 1}: ${tc.label}</div>
+                        <div class="py-test-label">Test ${idx + 1}: ${escapeHtml(tc.label)}</div>
                     </div>
                 `;
                 listEl.appendChild(row);
@@ -782,8 +811,8 @@ export const PythonIDE = {
             row.innerHTML = `
                 <span class="py-test-icon">${passed ? "✓" : "✗"}</span>
                 <div class="py-test-info">
-                    <div class="py-test-label">Test ${idx + 1}: ${tc.label}</div>
-                    ${!passed && err ? `<div class="py-test-error">${err}</div>` : ""}
+                    <div class="py-test-label">Test ${idx + 1}: ${escapeHtml(tc.label)}</div>
+                    ${!passed && err ? `<div class="py-test-error">${escapeHtml(err)}</div>` : ""}
                 </div>
             `;
             listEl.appendChild(row);

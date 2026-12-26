@@ -1,5 +1,11 @@
 import { State } from "./state.js";
 import { Navigation } from "./navigation.js";
+import {
+    findCourseInfo,
+    getCourseSubmodules,
+    getSubmoduleIds,
+    isPythonCourse as checkIsPythonCourse,
+} from "./course-meta.js";
 
 export const Physics = {
     renderModeSelection(courseName) {
@@ -11,18 +17,17 @@ export const Physics = {
             Navigation.showCategoryCourses(State.currentCategory || "Physics");
         };
 
-        // Find the course's questions to check available labels
-        let questions = [];
-        for (const cat in State.coursesData) {
-            if (State.coursesData[cat][courseName]) {
-                questions = State.coursesData[cat][courseName].data || [];
-                break;
-            }
-        }
-        const labExamQuestions = questions.filter(q => q.submodule === "lab_exam");
-        const regularQuestions = questions.filter(q => q.submodule !== "lab_exam");
+        const { courseInfo } = findCourseInfo(State.coursesData, courseName, State.currentCategory);
+        const questions = courseInfo?.data || [];
+        const submodules = getCourseSubmodules(courseInfo, questions);
+        const submoduleIds = getSubmoduleIds(courseInfo, questions);
+        const primarySubmodule = submodules[0] || null;
+        const primarySubQuestions = primarySubmodule
+            ? questions.filter(q => q.submodule === primarySubmodule.id)
+            : [];
+        const regularQuestions = questions.filter(q => !submoduleIds.has(q.submodule));
         const regularLabels = new Set(regularQuestions.map(q => q.label).filter(Boolean));
-        const isPythonCourse = courseName.toLowerCase() === "python" || questions.some(q => q.question_type === "python_code");
+        const isPythonCourse = checkIsPythonCourse(courseInfo, courseName, questions);
 
         const sandboxBtn = document.getElementById("mode-sandbox");
         const theoryBtn = document.getElementById("mode-theory");
@@ -74,9 +79,9 @@ export const Physics = {
             setBtnVisible(btn, false);
         });
         if (labExamBtn) {
-            if (labExamQuestions.length > 0) {
+            if (primarySubmodule && primarySubQuestions.length > 0) {
                 setBtnVisible(labExamBtn, true);
-                labExamBtn.onclick = () => this.renderLabExamSubModes(courseName);
+                labExamBtn.onclick = () => this.renderSubmoduleSubModes(courseName, primarySubmodule);
             } else {
                 setBtnVisible(labExamBtn, false);
             }
@@ -179,13 +184,21 @@ export const Physics = {
     },
 
     renderLabExamSubModes(courseName) {
+        const { courseInfo } = findCourseInfo(State.coursesData, courseName, State.currentCategory);
+        const sub = getCourseSubmodules(courseInfo)[0] || { id: "lab_exam", label: "Lab Exam Prep" };
+        this.renderSubmoduleSubModes(courseName, sub);
+    },
+
+    renderSubmoduleSubModes(courseName, submodule) {
         document.getElementById("app-content").style.display = "block";
         document.getElementById("menu").style.display = "none";
         document.getElementById("topic-selection").style.display = "none";
         document.getElementById("quiz").style.display = "none";
         document.getElementById("mode-selection").style.display = "block";
 
-        document.getElementById("selected-course-title-mode").innerText = `${courseName} — Lab Exam Prep`;
+        const subId = submodule.id;
+        const subLabel = submodule.label || subId;
+        document.getElementById("selected-course-title-mode").innerText = `${courseName} — ${subLabel}`;
         const backBtn = document.getElementById("back-to-courses-from-mode");
         backBtn.innerText = "← Back";
         backBtn.onclick = () => this.renderModeSelection(courseName);
@@ -212,29 +225,34 @@ export const Physics = {
 
         if (topicBtn) {
             setBtnVisible(topicBtn, true);
-            topicBtn.onclick = () => this.showTopicSelection(courseName, "lab_exam");
+            topicBtn.onclick = () => this.showTopicSelection(courseName, subId);
         }
         if (sixEasyBtn) {
             setBtnVisible(sixEasyBtn, true);
-            sixEasyBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam_six_easy");
+            sixEasyBtn.onclick = () => Navigation.startQuiz(courseName, `${subId}_six_easy`);
         }
         if (sixHardBtn) {
             setBtnVisible(sixHardBtn, true);
-            sixHardBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam_six_hard");
+            sixHardBtn.onclick = () => Navigation.startQuiz(courseName, `${subId}_six_hard`);
         }
         if (practiceBtn) {
             setBtnVisible(practiceBtn, true);
-            practiceBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam_practice");
+            practiceBtn.onclick = () => Navigation.startQuiz(courseName, `${subId}_practice`);
         }
         if (examBtn) {
             setBtnVisible(examBtn, true);
-            examBtn.onclick = () => Navigation.startQuiz(courseName, "lab_exam");
+            examBtn.onclick = () => Navigation.startQuiz(courseName, subId);
         }
     },
 
     showTopicSelection(courseName, scope = false) {
         const isPythonTheory = scope === true || scope === "python_theory";
-        const isLabExam = scope === "lab_exam";
+        const { courseInfo } = findCourseInfo(State.coursesData, courseName, State.currentCategory);
+        const submodules = getCourseSubmodules(courseInfo);
+        const submoduleIds = getSubmoduleIds(courseInfo);
+        const activeSubmodule = typeof scope === "string" && submoduleIds.has(scope)
+            ? submodules.find(s => s.id === scope)
+            : null;
 
         document.getElementById("app-content").style.display = "block";
         document.getElementById("menu").style.display = "none";
@@ -244,37 +262,29 @@ export const Physics = {
         
         document.getElementById("selected-course-title").innerText = isPythonTheory
             ? `${courseName} — Theory`
-            : isLabExam
-                ? `${courseName} — Lab Exam Prep`
+            : activeSubmodule
+                ? `${courseName} — ${activeSubmodule.label}`
                 : courseName;
         const backBtn = document.getElementById("back-to-courses");
         backBtn.innerText = isPythonTheory
             ? "← Back to Theory"
-            : isLabExam
-                ? "← Back to Lab Exam Prep"
+            : activeSubmodule
+                ? `← Back to ${activeSubmodule.label}`
                 : "← Back to Courses";
         backBtn.onclick = () => {
             if (isPythonTheory) this.renderTheorySubModes(courseName);
-            else if (isLabExam) this.renderLabExamSubModes(courseName);
+            else if (activeSubmodule) this.renderSubmoduleSubModes(courseName, activeSubmodule);
             else this.renderModeSelection(courseName);
         };
 
         let questions = [];
-        let courseInfo = null;
-        for (const cat in State.coursesData) {
-            if (State.coursesData[cat][courseName]) {
-                courseInfo = State.coursesData[cat][courseName];
-                break;
-            }
-        }
-        
         if (courseInfo && courseInfo.data) {
             if (isPythonTheory) {
                 questions = courseInfo.data.filter(q => q.question_type !== "python_code");
-            } else if (isLabExam) {
-                questions = courseInfo.data.filter(q => q.submodule === "lab_exam");
+            } else if (activeSubmodule) {
+                questions = courseInfo.data.filter(q => q.submodule === activeSubmodule.id);
             } else {
-                questions = courseInfo.data.filter(q => q.submodule !== "lab_exam");
+                questions = courseInfo.data.filter(q => !submoduleIds.has(q.submodule));
             }
         }
 

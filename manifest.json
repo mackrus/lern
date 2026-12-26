@@ -1,0 +1,67 @@
+{
+  "Biology": {
+    "Växtkännedom (Svenska)": {
+      "type": "flexible",
+      "description": "Testa dina kunskaper om svenska växtarter, inklusive svenska namn, vetenskapliga namn och visuell identifiering.",
+      "course_file": "courses/biology/v_xtk_nnedom_(svenska).json",
+      "question_count": 185,
+      "kind": "flexible"
+    }
+  },
+  "Mathematics": {
+    "Complex Analysis": {
+      "type": "static",
+      "description": "Master Complex Analysis: complex numbers, Cauchy-Riemann equations, harmonic functions, conformal mappings, contour integrals, Cauchy integral formula, Taylor & Laurent series, singularities, residues, Dirichlet problems, and Rouché's theorem.",
+      "course_file": "courses/mathematics/complex_analysis.json",
+      "question_count": 106
+    },
+    "Multivariable Calculus": {
+      "type": "static",
+      "description": "Master multivariable calculus: gradients, directional derivatives, Lagrange multipliers, double integrals with Jacobians, Green's, Stokes', and Divergence theorems.",
+      "course_file": "courses/mathematics/multivariable_calculus.json",
+      "question_count": 34
+    }
+  },
+  "Physics": {
+    "Climate": {
+      "type": "static",
+      "description": "Comprehensive study of climate physics, planetary radiation balance, atmospheric and oceanic dynamics, carbon cycle chemistry, and paleoclimate tipping points.",
+      "course_file": "courses/physics/climate.json",
+      "question_count": 30
+    },
+    "Quantum Mechanics": {
+      "type": "static",
+      "description": "Deep dive into the fundamental principles of quantum mechanics, from operators and commutators to the Schrödinger equation and spin.",
+      "course_file": "courses/physics/quantum_mechanics.json",
+      "question_count": 72
+    },
+    "Solid State Physics": {
+      "type": "static",
+      "description": "Explore crystal structures, X-ray diffraction, reciprocal space, lattice vibrations, thermal properties, free-electron theory, band structure, and semiconductors.",
+      "course_file": "courses/physics/solid_state_physics.json",
+      "question_count": 71,
+      "submodules": [
+        {
+          "id": "lab_exam",
+          "label": "Lab Exam Prep",
+          "button_id": "mode-lab-exam"
+        }
+      ]
+    },
+    "Thermodynamics": {
+      "type": "static",
+      "description": "Explore the laws of thermodynamics, heat, work, entropy, and the behavior of ideal and real gases.",
+      "course_file": "courses/physics/thermodynamics.json",
+      "question_count": 34
+    }
+  },
+  "Programming": {
+    "Python": {
+      "type": "static",
+      "description": "Recursion, asymptotic time complexity, linked lists, binary search trees, higher-order functions, Monte Carlo methods, and recursive descent parsing.",
+      "course_file": "courses/programming/python.json",
+      "question_count": 38,
+      "kind": "python"
+    }
+  }
+}

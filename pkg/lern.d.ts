@@ -89,6 +89,7 @@ export interface InitOutput {
     readonly get_current_question_formulae_raw: () => [number, number];
     readonly get_current_question_html: () => [number, number];
     readonly get_current_question_id: () => [number, number];
+    readonly get_current_question_index: () => number;
     readonly get_current_question_label: () => [number, number];
     readonly get_current_question_prerequisites_raw: () => [number, number];
     readonly get_current_question_raw: () => [number, number];
@@ -101,6 +102,7 @@ export interface InitOutput {
     readonly get_question_html_by_index: (a: number) => [number, number];
     readonly get_question_raw_by_index: (a: number) => [number, number];
     readonly get_references_json_by_index: (a: number) => [number, number];
+    readonly get_score: () => number;
     readonly get_selections_json: () => [number, number];
     readonly get_topic_stats_json: () => [number, number];
     readonly get_total_questions: () => number;
@@ -110,12 +112,10 @@ export interface InitOutput {
     readonly is_graded: () => number;
     readonly restore_quiz_state: (a: number, b: number, c: number, d: number) => [number, number];
     readonly select_answer: (a: number, b: number) => void;
-    readonly get_score: () => number;
-    readonly previous_question: () => void;
-    readonly set_question_index: (a: number) => void;
-    readonly get_current_question_index: () => number;
-    readonly next_question: () => void;
     readonly grade_quiz: () => void;
+    readonly previous_question: () => void;
+    readonly next_question: () => void;
+    readonly set_question_index: (a: number) => void;
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
