@@ -1,0 +1,75 @@
+#import "../../../template.typ": *
+#set page(width: q_width, height: auto, margin: q_margin)
+#set text(size: q_size)
+#set list(..list_style)
+
+The figure below shows the vibrational (phonon) density of states for aluminium ($"Al"$). Estimate the Debye temperature $Theta_D$ from the graph. _(The frequency $f$ is given in THz, with $omega = 2 pi f$.)_
+
+#align(center, box(width: 235pt, height: 180pt, {
+  place(top + left, dx: 32pt, dy: 149pt, text(size: 8.5pt)[0])
+  place(top + left, dx: 52pt, dy: 149pt, text(size: 8.5pt)[1])
+  place(top + left, dx: 72pt, dy: 149pt, text(size: 8.5pt)[2])
+  place(top + left, dx: 92pt, dy: 149pt, text(size: 8.5pt)[3])
+  place(top + left, dx: 112pt, dy: 149pt, text(size: 8.5pt)[4])
+  place(top + left, dx: 132pt, dy: 149pt, text(size: 8.5pt)[5])
+  place(top + left, dx: 152pt, dy: 149pt, text(size: 8.5pt)[6])
+  place(top + left, dx: 172pt, dy: 149pt, text(size: 8.5pt)[7])
+  place(top + left, dx: 192pt, dy: 149pt, text(size: 8.5pt)[8])
+  place(top + left, dx: 212pt, dy: 149pt, text(size: 8.5pt)[9])
+  place(top + left, line(start: (35pt, 145.0pt), end: (220pt, 145.0pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 10pt, dy: 140.0pt, text(size: 8.5pt)[0.0])
+  place(top + left, line(start: (35pt, 111.0pt), end: (220pt, 111.0pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 10pt, dy: 106.0pt, text(size: 8.5pt)[0.1])
+  place(top + left, line(start: (35pt, 77.0pt), end: (220pt, 77.0pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 10pt, dy: 72.0pt, text(size: 8.5pt)[0.2])
+  place(top + left, line(start: (35pt, 43.0pt), end: (220pt, 43.0pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 10pt, dy: 38.0pt, text(size: 8.5pt)[0.3])
+  place(top + left, line(start: (35pt, 145pt), end: (225pt, 145pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (35pt, 145pt), end: (35pt, 22pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (35.00pt, 145.00pt), end: (45.00pt, 143.30pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (45.00pt, 143.30pt), end: (55.00pt, 141.60pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (55.00pt, 141.60pt), end: (65.00pt, 138.88pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (65.00pt, 138.88pt), end: (75.00pt, 134.80pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (75.00pt, 134.80pt), end: (85.00pt, 129.70pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (85.00pt, 129.70pt), end: (95.00pt, 121.20pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (95.00pt, 121.20pt), end: (105.00pt, 104.20pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (105.00pt, 104.20pt), end: (115.00pt, 87.20pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (115.00pt, 87.20pt), end: (125.00pt, 82.10pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (125.00pt, 82.10pt), end: (135.00pt, 80.40pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (135.00pt, 80.40pt), end: (145.00pt, 60.00pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (145.00pt, 60.00pt), end: (155.00pt, 100.80pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (155.00pt, 100.80pt), end: (165.00pt, 105.90pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (165.00pt, 105.90pt), end: (175.00pt, 111.00pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (175.00pt, 111.00pt), end: (185.00pt, 121.20pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (185.00pt, 121.20pt), end: (195.00pt, 46.40pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (195.00pt, 46.40pt), end: (201.00pt, 41.30pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (201.00pt, 41.30pt), end: (207.00pt, 94.00pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (207.00pt, 94.00pt), end: (215.00pt, 145.00pt), stroke: 1.8pt + rgb("#1d4ed8")))
+  place(top + left, dx: 82pt, dy: 162pt, text(size: 9.5pt)[Frequency [THz]])
+  place(top + left, dx: 4pt, dy: 6pt, text(size: 9pt)[DOS [1/THz]])
+}))
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$216 thin "K"$
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$355 thin "K"$
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$432 thin "K"$
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$645 thin "K"$
+
+#expl_page(include "../explanations/ssp_exam_20.typ")
+#formulae_page(include "../formulae/ssp_exam_20.typ")
+#steps_page(include "../solution_steps/ssp_exam_20.typ")
+#prereq_page(include "../prerequisites/ssp_exam_20.typ")

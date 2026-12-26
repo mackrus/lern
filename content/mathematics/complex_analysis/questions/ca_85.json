@@ -11,11 +11,6 @@
     ],
     "references": [
         {
-            "book": "Uppsala University 1MA022 (Spring 2026)",
-            "chapter": "Session 9",
-            "topic": "Problem H.5: Non-Existence of Analytic Interpolant"
-        },
-        {
             "book": "Howell & Mathews: Complex Analysis",
             "chapter": "7.5",
             "topic": "Applications of Taylor and Laurent Series",

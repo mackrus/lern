@@ -1,0 +1,78 @@
+#import "../../../template.typ": *
+#set page(width: q_width, height: auto, margin: q_margin)
+#set text(size: q_size)
+#set list(..list_style)
+
+The figure below shows the electrical resistivity $rho$ of a metal as a function of temperature $T$. Which physical processes limit the electron motion at low and high temperatures, respectively?
+
+#align(center, box(width: 230pt, height: 170pt, {
+  place(top + left, line(start: (30pt, 145pt), end: (218pt, 145pt), stroke: 1.3pt + black))
+  place(top + left, line(start: (213.00pt, 147.75pt), end: (218.00pt, 145.00pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (213.00pt, 142.25pt), end: (218.00pt, 145.00pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (30pt, 145pt), end: (30pt, 18pt), stroke: 1.3pt + black))
+  place(top + left, line(start: (32.75pt, 23.00pt), end: (30.00pt, 18.00pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (27.25pt, 23.00pt), end: (30.00pt, 18.00pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (30.00pt, 112.00pt), end: (35.14pt, 111.89pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (35.14pt, 111.89pt), end: (40.29pt, 111.61pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (40.29pt, 111.61pt), end: (45.43pt, 111.17pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (45.43pt, 111.17pt), end: (50.57pt, 110.59pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (50.57pt, 110.59pt), end: (55.71pt, 109.87pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (55.71pt, 109.87pt), end: (60.86pt, 109.01pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (60.86pt, 109.01pt), end: (66.00pt, 108.03pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (66.00pt, 108.03pt), end: (71.14pt, 106.92pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (71.14pt, 106.92pt), end: (76.29pt, 105.68pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (76.29pt, 105.68pt), end: (81.43pt, 104.32pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (81.43pt, 104.32pt), end: (86.57pt, 102.83pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (86.57pt, 102.83pt), end: (91.71pt, 101.23pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (91.71pt, 101.23pt), end: (96.86pt, 99.52pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (96.86pt, 99.52pt), end: (102.00pt, 97.68pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (102.00pt, 97.68pt), end: (107.14pt, 95.73pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (107.14pt, 95.73pt), end: (112.29pt, 93.67pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (112.29pt, 93.67pt), end: (117.43pt, 91.49pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (117.43pt, 91.49pt), end: (122.57pt, 89.21pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (122.57pt, 89.21pt), end: (127.71pt, 86.81pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (127.71pt, 86.81pt), end: (132.86pt, 84.30pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (132.86pt, 84.30pt), end: (138.00pt, 81.68pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (138.00pt, 81.68pt), end: (143.14pt, 78.96pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (143.14pt, 78.96pt), end: (148.29pt, 76.13pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (148.29pt, 76.13pt), end: (153.43pt, 73.19pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (153.43pt, 73.19pt), end: (158.57pt, 70.14pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (158.57pt, 70.14pt), end: (163.71pt, 66.99pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (163.71pt, 66.99pt), end: (168.86pt, 63.74pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (168.86pt, 63.74pt), end: (174.00pt, 60.38pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (174.00pt, 60.38pt), end: (179.14pt, 56.92pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (179.14pt, 56.92pt), end: (184.29pt, 53.35pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (184.29pt, 53.35pt), end: (189.43pt, 49.69pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (189.43pt, 49.69pt), end: (194.57pt, 45.92pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (194.57pt, 45.92pt), end: (199.71pt, 42.04pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (199.71pt, 42.04pt), end: (204.86pt, 38.07pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (204.86pt, 38.07pt), end: (210.00pt, 34.00pt), stroke: 2pt + rgb("#1d4ed8")))
+  place(top + left, dx: 5pt, dy: 110pt, text(size: 9pt)[$rho_0$])
+  place(top + left, dx: 10pt, dy: 10pt, text(size: 9.5pt)[Resistivity $rho$])
+  place(top + left, dx: 95pt, dy: 151pt, text(size: 9.5pt)[Temperature $T$])
+}))
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+Low $T$: electron–phonon scattering; High $T$: impurity and defect scattering
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+Low $T$: impurity and lattice-defect scattering (residual resistivity); High $T$: electron–phonon scattering
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+Low $T$: interband thermal excitation; High $T$: electron–impurity scattering
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+Low $T$: Cooper-pair formation; High $T$: donor freeze-out
+
+#expl_page(include "../explanations/ssp_exam_28.typ")
+#formulae_page(include "../formulae/ssp_exam_28.typ")
+#steps_page(include "../solution_steps/ssp_exam_28.typ")
+#prereq_page(include "../prerequisites/ssp_exam_28.typ")

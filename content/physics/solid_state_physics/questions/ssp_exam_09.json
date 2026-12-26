@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Diffraction and Reciprocal Space",
+        "Reciprocal Lattice",
+        "Brillouin Zones"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.2",
+            "topic": "The Reciprocal Lattice"
+        }
+    ],
+    "difficulty": "medium"
+}

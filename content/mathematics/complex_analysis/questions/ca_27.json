@@ -12,11 +12,6 @@
     ],
     "references": [
         {
-            "book": "Uppsala University 1MA022 (Spring 2026)",
-            "chapter": "Session 1",
-            "topic": "Problem A.3: Cube Roots of a Negative Real"
-        },
-        {
             "book": "Howell & Mathews: Complex Analysis",
             "chapter": "1.4",
             "topic": "The Geometry of Complex Numbers, Part II",

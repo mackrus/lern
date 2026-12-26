@@ -1,0 +1,21 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Diffraction and Reciprocal Space",
+        "Bravais Lattices"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "2.1",
+            "topic": "Crystal Lattices and Structures"
+        }
+    ],
+    "difficulty": "easy"
+}

@@ -1,0 +1,22 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Electronic Properties and Semiconductors",
+        "Doped Semiconductors",
+        "Hall Effect"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "12.3",
+            "topic": "Extrinsic Semiconductors"
+        }
+    ],
+    "difficulty": "easy"
+}

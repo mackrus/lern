@@ -6,15 +6,10 @@
     "has_solution_steps": true,
     "label": "practice",
     "topics": [
-        "M\u00f6bius Transformations",
+        "Möbius Transformations",
         "Concentric Circles"
     ],
     "references": [
-        {
-            "book": "Uppsala University 1MA022 (Spring 2026)",
-            "chapter": "Session 3",
-            "topic": "Problem C.6: Concentric Circles via M\u00f6bius Transformation"
-        },
         {
             "book": "Howell & Mathews: Complex Analysis",
             "chapter": "9.2",

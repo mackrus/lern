@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Lattice Vibrations and Thermal Properties",
+        "Debye Model",
+        "Free Electron Model"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "5.3 & 6.4",
+            "topic": "Phonon & Electronic Specific Heat"
+        }
+    ],
+    "difficulty": "easy"
+}

@@ -1,3 +1,10 @@
 {
-    "description": "Solid State Physics — currently featuring the Lab Exam Prep submodule covering Lab 1 (X-ray powder diffraction), Lab 2 (electronic transport and phase transitions in tin), and Lab 3 (Hall effect, mobility, and band gap extraction in doped germanium)."
+    "description": "Explore crystal structures, X-ray diffraction, reciprocal space, lattice vibrations, thermal properties, free-electron theory, band structure, and semiconductors.",
+    "submodules": [
+        {
+            "id": "lab_exam",
+            "label": "Lab Exam Prep",
+            "button_id": "mode-lab-exam"
+        }
+    ]
 }
