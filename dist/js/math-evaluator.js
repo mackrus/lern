@@ -6,8 +6,8 @@
 
 export class Complex {
     constructor(re = 0, im = 0) {
-        this.re = Number(re) || 0;
-        this.im = Number(im) || 0;
+        this.re = re === undefined || re === null ? 0 : Number(re);
+        this.im = im === undefined || im === null ? 0 : Number(im);
     }
 
     add(b) {
@@ -90,11 +90,16 @@ export class Complex {
 
     equals(b, tol = 1e-4) {
         if (!b) return false;
+        if (!Number.isFinite(this.re) || !Number.isFinite(this.im) || !Number.isFinite(b.re) || !Number.isFinite(b.im)) {
+            return false;
+        }
         const dRe = Math.abs(this.re - b.re);
         const dIm = Math.abs(this.im - b.im);
-        const maxRe = Math.max(1, Math.abs(this.re), Math.abs(b.re));
-        const maxIm = Math.max(1, Math.abs(this.im), Math.abs(b.im));
-        return (dRe / maxRe < tol) && (dIm / maxIm < tol);
+        const scaleRe = Math.max(Math.abs(this.re), Math.abs(b.re));
+        const scaleIm = Math.max(Math.abs(this.im), Math.abs(b.im));
+        const okRe = scaleRe < 1e-12 ? dRe < 1e-12 : dRe / scaleRe < tol;
+        const okIm = scaleIm < 1e-12 ? dIm < 1e-12 : dIm / scaleIm < tol;
+        return okRe && okIm;
     }
 
     format(decimals = 6) {
@@ -357,7 +362,7 @@ export function evaluateMath(input) {
     try {
         const res = parseExpression();
         if (pos !== tokens.length) return null;
-        if (isNaN(res.re) || isNaN(res.im)) return null;
+        if (!Number.isFinite(res.re) || !Number.isFinite(res.im)) return null;
         return res;
     } catch (e) {
         return null;

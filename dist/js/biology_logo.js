@@ -1,5 +1,3 @@
-import { prepareWithSegments, layoutNextLineRange, materializeLineRange } from 'https://esm.sh/@chenglou/pretext';
-
 export class BiologyLogo {
     constructor(element) {
         this.element = element;

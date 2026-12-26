@@ -606,16 +606,46 @@ fn execute_python_harness(script: &str) -> Result<String, String> {
     })
 }
 
+fn replace_placeholders(template: &str, replacements: &[(&str, &str)]) -> String {
+    let mut out = String::with_capacity(template.len());
+    let mut pos = 0;
+    while pos < template.len() {
+        let rest = &template[pos..];
+        let mut next: Option<(usize, &str, &str)> = None;
+        for &(key, val) in replacements {
+            if let Some(rel) = rest.find(key) {
+                if next.is_none_or(|(best, _, _)| rel < best) {
+                    next = Some((rel, key, val));
+                }
+            }
+        }
+        if let Some((rel, key, val)) = next {
+            out.push_str(&rest[..rel]);
+            out.push_str(val);
+            pos += rel + key.len();
+        } else {
+            out.push_str(rest);
+            break;
+        }
+    }
+    out
+}
+
 pub fn run_python_code(user_code: &str, max_steps: usize) -> Result<String, String> {
     let escaped_user_code =
         serde_json::to_string(user_code).map_err(|e| format!("JSON encode error: {e}"))?;
+    let max_steps_str = max_steps.to_string();
 
     let script = format!(
         "{}\n{}",
         PRELUDE_AND_HARNESS,
-        RUN_HARNESS
-            .replace("MAX_STEPS_PLACEHOLDER", &max_steps.to_string())
-            .replace("USER_CODE_PLACEHOLDER", &escaped_user_code)
+        replace_placeholders(
+            RUN_HARNESS,
+            &[
+                ("MAX_STEPS_PLACEHOLDER", max_steps_str.as_str()),
+                ("USER_CODE_PLACEHOLDER", escaped_user_code.as_str()),
+            ],
+        )
     );
     execute_python_harness(&script)
 }
@@ -634,15 +664,20 @@ pub fn grade_python_code(
         serde_json::to_string(user_code).map_err(|e| format!("JSON encode error: {e}"))?;
     let escaped_setup =
         serde_json::to_string(setup_code.unwrap_or("")).map_err(|e| format!("JSON encode error: {e}"))?;
+    let max_steps_str = max_steps.to_string();
 
     let script = format!(
         "{}\n{}",
         PRELUDE_AND_HARNESS,
-        GRADE_HARNESS
-            .replace("MAX_STEPS_PLACEHOLDER", &max_steps.to_string())
-            .replace("USER_CODE_PLACEHOLDER", &escaped_user_code)
-            .replace("TESTS_LIST_PLACEHOLDER", &serialized_tests)
-            .replace("SETUP_CODE_PLACEHOLDER", &escaped_setup)
+        replace_placeholders(
+            GRADE_HARNESS,
+            &[
+                ("MAX_STEPS_PLACEHOLDER", max_steps_str.as_str()),
+                ("USER_CODE_PLACEHOLDER", escaped_user_code.as_str()),
+                ("TESTS_LIST_PLACEHOLDER", serialized_tests.as_str()),
+                ("SETUP_CODE_PLACEHOLDER", escaped_setup.as_str()),
+            ],
+        )
     );
     execute_python_harness(&script)
 }
@@ -753,5 +788,19 @@ print("ALL_SHIMS_OK")
         let v: serde_json::Value = serde_json::from_str(&res).unwrap();
         assert!(v["error"].is_null(), "Unexpected error: {:?}", v["error"]);
         assert_eq!(v["stdout"], "ALL_SHIMS_OK\n");
+    }
+
+    #[test]
+    fn test_grade_placeholder_injection_safe() {
+        let tests = serde_json::json!([
+            { "label": "returns literal placeholder", "code": "assert f() == 'TESTS_LIST_PLACEHOLDER SETUP_CODE_PLACEHOLDER'" }
+        ])
+        .to_string();
+        let user_code = "def f():\n    return 'TESTS_LIST_PLACEHOLDER SETUP_CODE_PLACEHOLDER'";
+        let res = grade_python_code(user_code, &tests, None, 10_000).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&res).unwrap();
+        assert!(v["error"].is_null(), "Unexpected error: {:?}", v["error"]);
+        assert_eq!(v["passed"], true);
+        assert_eq!(v["passed_count"], 1);
     }
 }

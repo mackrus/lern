@@ -46,6 +46,30 @@ export const State = {
     pythonInputs: {},
     pythonTestResults: {},
 
+    async loadCourseData(categoryName, courseName) {
+        if (!this.coursesData || !courseName) return null;
+        let cat = categoryName;
+        let info = cat ? this.coursesData[cat]?.[courseName] : null;
+        if (!info) {
+            for (const c in this.coursesData) {
+                if (this.coursesData[c]?.[courseName]) {
+                    cat = c;
+                    info = this.coursesData[c][courseName];
+                    break;
+                }
+            }
+        }
+        if (!info) return null;
+        if (Array.isArray(info.data)) return info;
+        if (!info.course_file) return info;
+
+        const res = await fetch(`./${info.course_file}`);
+        if (!res.ok) throw new Error(`Failed to load course data (${res.status}): ${info.course_file}`);
+        const fullCourse = await res.json();
+        this.coursesData[cat][courseName] = { ...info, ...fullCourse };
+        return this.coursesData[cat][courseName];
+    },
+
     save() {
         if (!this.currentCourse) return;
         const selections = get_selections_json();
@@ -120,8 +144,17 @@ export const State = {
     updateCumulativeStats(courseName, sessionStats) {
         if (!courseName || !sessionStats) return;
         const key = `lern_cumulative_stats_${courseName}`;
+        let cumulative = {};
         const stored = localStorage.getItem(key);
-        let cumulative = stored ? JSON.parse(stored) : {};
+        if (stored) {
+            try {
+                const parsed = JSON.parse(stored);
+                if (parsed && typeof parsed === "object") cumulative = parsed;
+            } catch (e) {
+                console.warn(`[Storage] Corrupt cumulative stats for ${courseName}, resetting:`, e);
+                cumulative = {};
+            }
+        }
 
         sessionStats.forEach(stat => {
             if (!cumulative[stat.topic]) {
@@ -137,7 +170,13 @@ export const State = {
     getCumulativeStats(courseName) {
         const key = `lern_cumulative_stats_${courseName}`;
         const stored = localStorage.getItem(key);
-        return stored ? JSON.parse(stored) : null;
+        if (!stored) return null;
+        try {
+            return JSON.parse(stored);
+        } catch (e) {
+            console.warn(`[Storage] Failed to parse cumulative stats for ${courseName}:`, e);
+            return null;
+        }
     },
 
     resetCumulativeStats(courseName) {

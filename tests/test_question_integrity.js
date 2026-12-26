@@ -73,4 +73,29 @@ for (const [category, courses] of Object.entries(db)) {
 }
 
 assert.ok(questionCount > 0, "Question database must not be empty");
-console.log(`Question integrity passed: ${questionCount} questions, ${multipleChoiceCount} multiple-choice, ${textInputCount} text-input.`);
+
+// Verify lazy-loaded manifest.json and per-course JSON files stay in sync
+const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
+let manifestCourses = 0;
+for (const [category, courses] of Object.entries(manifest)) {
+    assert.ok(db[category], `Manifest category missing from questions.json: ${category}`);
+    for (const [course, entry] of Object.entries(courses)) {
+        manifestCourses++;
+        assert.ok(entry.course_file, `${category}/${course}: missing course_file in manifest`);
+        const fullPath = `dist/${entry.course_file}`;
+        assert.ok(fs.existsSync(fullPath), `${category}/${course}: missing ${fullPath}`);
+        const courseData = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+        assert.equal(
+            (courseData.data || []).length,
+            entry.question_count,
+            `${category}/${course}: manifest question_count mismatch`
+        );
+        assert.equal(
+            (courseData.data || []).length,
+            (db[category][course]?.data || []).length,
+            `${category}/${course}: per-course JSON count differs from questions.json`
+        );
+    }
+}
+assert.ok(manifestCourses > 0, "Manifest must contain at least one course");
+console.log(`Question integrity passed: ${questionCount} questions, ${multipleChoiceCount} multiple-choice, ${textInputCount} text-input, ${manifestCourses} manifest courses.`);

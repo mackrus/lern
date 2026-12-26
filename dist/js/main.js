@@ -37,8 +37,11 @@ async function run() {
         UI.updateLoadingStatus("Initializing WASM core...");
         await init({ module_or_path: "./pkg/lern_bg.wasm" });
 
-        UI.updateLoadingStatus("Fetching question database...");
-        const response = await fetch("./questions.json");
+        UI.updateLoadingStatus("Fetching course manifest...");
+        let response = await fetch("./manifest.json");
+        if (!response.ok) {
+            response = await fetch("./questions.json");
+        }
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         
         State.coursesData = await response.json();
@@ -61,8 +64,9 @@ async function run() {
 
         if (lastCourseExists) {
             UI.updateCourseTheme(lastCategory);
-            const state = State.load(lastCourse);
+            const state = await State.loadAsync(lastCourse);
             if (state) {
+                await State.loadCourseData(lastCategory, lastCourse);
                 Navigation.startQuiz(lastCourse, state.mode || "topic", state);
             } else {
                 Navigation.showMenu();
@@ -112,12 +116,15 @@ function attachGlobalEventListeners() {
             await PythonIDE.resolveAllPythonAnswers();
             grade_quiz();
             
-            // Update cumulative stats once per session
-            if (State.currentSavedState && !State.currentSavedState.statsUpdated) {
+            // Update cumulative stats once per session (even if State.currentSavedState is null)
+            if (!(State.currentSavedState && State.currentSavedState.statsUpdated)) {
                 const statsJson = get_topic_stats_json();
                 if (statsJson) {
                     State.updateCumulativeStats(State.currentCourse, JSON.parse(statsJson));
-                    State.currentSavedState.statsUpdated = true;
+                    State.save();
+                    if (State.currentSavedState) {
+                        State.currentSavedState.statsUpdated = true;
+                    }
                 }
             }
             
@@ -154,7 +161,16 @@ function attachGlobalEventListeners() {
             if (confirm("Purge ALL data?")) {
                 typstWasm.cache.clear();
                 await clearDb();
-                localStorage.clear();
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith("lern_")) keysToRemove.push(key);
+                }
+                keysToRemove.forEach(k => localStorage.removeItem(k));
+                State.currentSavedState = null;
+                State.numericalInputs = {};
+                State.pythonInputs = {};
+                State.pythonTestResults = {};
                 await UI.updateStorageUsage();
                 Navigation.showMenu();
             }

@@ -16,18 +16,13 @@ RENDER_JS = "dist/js/render.js"
 INDEX_HTML = "dist/index.html"
 
 
+def _load_typst_preamble() -> str:
+    return Path("content/preamble.typ").read_text(encoding="utf-8").strip() + "\n"
+
+
 def compile_typst_snippet(snippet: str, kind: str = "alternative") -> tuple[bool, str]:
     """Validate that a raw Typst snippet compiles cleanly with standard header."""
-    header = (
-        "#let list_style = (indent: 1em, body-indent: 0.5em, spacing: 1.2em)\n"
-        '#let CO = $upright("CO")$\n'
-        '#let CH = $upright("CH")$\n'
-        '#let CaCO = $upright("CaCO")$\n'
-        '#let HCO = $upright("HCO")$\n'
-        '#let N_2O = $upright("N")_2 upright("O")$\n'
-        '#let H_2CO = $upright("H")_2 upright("CO")$\n'
-        '#let H_2O = $upright("H")_2 upright("O")$\n'
-    )
+    header = _load_typst_preamble()
     if kind == "alternative":
         header += "#set page(width: auto, height: auto, margin: 4pt)\n#set text(size: 14pt)\n"
     else:
@@ -56,16 +51,19 @@ class TestTypstWasmCoverage(unittest.TestCase):
         self.assertTrue(os.path.exists(TYPST_BUNDLE), f"Missing {TYPST_BUNDLE}")
 
     def test_frontend_wires_typst_wasm(self):
-        """Ensure render.js actively routes rendering to typstWasm without UI debug badges."""
+        """Ensure render.js and render-results.js route rendering to typstWasm without debug badges."""
         with open(RENDER_JS, "r", encoding="utf-8") as f:
             render_code = f.read()
-        self.assertIn("typstWasm.compile(currentQuestion.question_raw", render_code)
-        self.assertIn("typstWasm.compile(altRaw", render_code)
-        self.assertIn("typstWasm.compile(currentQuestion.explanation_raw", render_code)
-        self.assertIn("typstWasm.compile(question.question_raw", render_code)
-        self.assertIn("typstWasm.compile(question.explanation_raw", render_code)
-        self.assertIn("typstWasm.compile(selectedAlternativeRaw", render_code)
-        self.assertNotIn("WASM COMPILED IN", render_code)
+        with open("dist/js/render-results.js", "r", encoding="utf-8") as f:
+            results_code = f.read()
+        combined_code = render_code + "\n" + results_code
+        self.assertIn("typstWasm.compile(currentQuestion.question_raw", combined_code)
+        self.assertIn("typstWasm.compile(altRaw", combined_code)
+        self.assertIn("typstWasm.compile(currentQuestion.explanation_raw", combined_code)
+        self.assertIn("typstWasm.compile(question.question_raw", combined_code)
+        self.assertIn("typstWasm.compile(question.explanation_raw", combined_code)
+        self.assertIn("typstWasm.compile(selectedAlternativeRaw", combined_code)
+        self.assertNotIn("WASM COMPILED IN", combined_code)
 
         with open(INDEX_HTML, "r", encoding="utf-8") as f:
             html_code = f.read()
@@ -174,8 +172,15 @@ class TestTypstWasmCoverage(unittest.TestCase):
 
                 for q in sample_qs:
                     qid = q["id"]
-                    if q.get("question_raw"):
-                        snippets_to_test.append((qid, "question", q["question_raw"]))
+                    for field in (
+                        "question_raw",
+                        "explanation_raw",
+                        "formulae_raw",
+                        "solution_steps_raw",
+                        "prerequisites_raw",
+                    ):
+                        if q.get(field):
+                            snippets_to_test.append((qid, field, q[field]))
                     for idx, alt in enumerate(q.get("alternatives", [])):
                         if alt.get("content_raw"):
                             snippets_to_test.append((qid, f"alt_{idx}", alt["content_raw"]))

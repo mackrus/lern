@@ -83,11 +83,25 @@ for (const [category, courses] of Object.entries(db)) {
     }
 }
 
+let expectedQ = 0;
+let expectedExp = 0;
+let expectedAlt = 0;
+for (const course of Object.values(db).flatMap(Object.values)) {
+    for (const q of course.data || []) {
+        if (q.question_raw) expectedQ++;
+        if (q.explanation_raw) expectedExp++;
+        for (const alt of q.alternatives || []) {
+            if (alt.content_raw) expectedAlt++;
+        }
+    }
+}
+
 console.log(`✓ Tested ${qCount} questions, ${expCount} explanations, ${altCount} alternatives, ${studyCount} study guide sections.`);
 assert.strictEqual(failures.length, 0, `Compilation failures: ${failures.join(", ")}`);
-assert.strictEqual(qCount, 276, "Must test all 276 math/physics questions");
-assert.strictEqual(expCount, 276, "Must test all 276 explanations");
-assert.strictEqual(altCount, 1067, "Must test all 1067 alternatives");
+assert.ok(qCount > 0, "Must test at least one math/physics/programming question");
+assert.strictEqual(qCount, expectedQ, `Must test all ${expectedQ} questions`);
+assert.strictEqual(expCount, expectedExp, `Must test all ${expectedExp} explanations`);
+assert.strictEqual(altCount, expectedAlt, `Must test all ${expectedAlt} alternatives`);
 
 // 3. Test Biology Course Generation with Typst WASM
 console.log("\n--- Testing Biology Module Typst WASM Coverage ---");

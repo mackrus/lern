@@ -78,4 +78,15 @@ assert.equal(match4.matchedIndex, 1, "4i must match alt 1 of ca_02");
 const match5 = matchAlternative("4*i", ca02);
 assert.equal(match5.matchedIndex, 1, "4*i must match alt 1 of ca_02");
 
+// 7. Division by zero and NaN/Infinity must never match 0
+assert.equal(evaluateMath("1/0"), null, "1/0 must return null");
+assert.equal(evaluateMath("0/0"), null, "0/0 must return null");
+assert.equal(new Complex(NaN, 0).equals(new Complex(0, 0)), false, "NaN must not equal 0");
+assert.equal(new Complex(Infinity, 0).equals(new Complex(0, 0)), false, "Infinity must not equal 0");
+
+// 8. Small-number relative tolerance (no false match against 0)
+assert.equal(new Complex(0, 0).equals(new Complex(1e-5, 0)), false, "0 must not equal 1e-5");
+assert.equal(new Complex(1.00001e-5, 0).equals(new Complex(1e-5, 0)), true, "1.00001e-5 must match 1e-5");
+assert.equal(new Complex(1e-14, 0).equals(new Complex(0, 0)), true, "1e-14 must equal 0 (below 1e-12 floor)");
+
 console.log("All math-evaluator tests passed successfully!");

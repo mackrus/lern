@@ -1,8 +1,10 @@
-/target
+target/
 /pkg
 /dist/pkg
 /dist/content
 /dist/questions.json
+/dist/manifest.json
+/dist/courses/
 .typst_cache.json
 .ruff_cache/
 __pycache__/
