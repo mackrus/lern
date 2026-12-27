@@ -2,6 +2,7 @@ import init from "../pkg/lern.js";
 import { State } from "./state.js";
 import { UI, translate, attachTwoStepConfirm } from "./ui.js";
 import { Navigation } from "./navigation.js";
+import { Progress } from "./progress.js";
 import { Renderer } from "./render.js";
 import { Biology } from "./biology.js";
 import { 
@@ -15,7 +16,10 @@ import {
     get_alternatives_count,
     get_alternative_raw,
     get_alternative_html,
-    get_topic_stats_json
+    get_topic_stats_json,
+    get_score,
+    get_total_questions,
+    get_incorrect_indices
 } from "../pkg/lern.js";
 import { isNumericalQuestion } from "./math-evaluator.js";
 import { buildTutorPrompt, AI_PROVIDERS, buildAiProviderUrl } from "./prompt.js";
@@ -93,6 +97,13 @@ async function run() {
 function attachGlobalEventListeners() {
     Renderer.initFontSizeControls();
 
+    const progressNavBtn = document.getElementById("progress-nav-btn");
+    if (progressNavBtn) {
+        progressNavBtn.onclick = () => {
+            Progress.showOverview();
+        };
+    }
+
     const backToMenu = document.getElementById("back-to-menu");
     if (backToMenu) {
         backToMenu.onclick = () => {
@@ -122,15 +133,25 @@ function attachGlobalEventListeners() {
             await PythonIDE.resolveAllPythonAnswers();
             grade_quiz();
             
-            // Update cumulative stats once per session (even if State.currentSavedState is null)
+            // Update cumulative stats & history once per session (even if State.currentSavedState is null)
             if (!(State.currentSavedState && State.currentSavedState.statsUpdated)) {
                 const statsJson = get_topic_stats_json();
                 if (statsJson) {
                     State.updateCumulativeStats(State.currentCourse, JSON.parse(statsJson));
-                    State.save();
-                    if (State.currentSavedState) {
-                        State.currentSavedState.statsUpdated = true;
-                    }
+                }
+                const incorrectSet = new Set(Array.from(get_incorrect_indices() || []));
+                const questionResults = (State.currentQuestionsList || [])
+                    .map((q, idx) => (q && q.id ? { id: q.id, correct: !incorrectSet.has(idx) } : null))
+                    .filter(Boolean);
+                State.recordQuizHistory(State.currentCourse, {
+                    mode: State.currentMode,
+                    score: get_score(),
+                    total: get_total_questions(),
+                    questionResults,
+                });
+                State.save();
+                if (State.currentSavedState) {
+                    State.currentSavedState.statsUpdated = true;
                 }
             }
             

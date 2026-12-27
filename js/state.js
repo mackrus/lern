@@ -156,12 +156,14 @@ export const State = {
             }
         }
 
+        const now = Date.now();
         sessionStats.forEach(stat => {
             if (!cumulative[stat.topic]) {
-                cumulative[stat.topic] = { correct: 0, total: 0 };
+                cumulative[stat.topic] = { correct: 0, total: 0, lastPracticed: now };
             }
             cumulative[stat.topic].correct += stat.correct;
             cumulative[stat.topic].total += stat.total;
+            cumulative[stat.topic].lastPracticed = now;
         });
 
         safeLocalStorageSet(key, JSON.stringify(cumulative));
@@ -179,8 +181,63 @@ export const State = {
         }
     },
 
+    recordQuizHistory(courseName, { mode = "practice", score = 0, total = 0, questionResults = [] } = {}) {
+        if (!courseName) return;
+        const key = `lern_history_${courseName}`;
+        const history = this.getCourseHistory(courseName);
+        const now = Date.now();
+
+        if (Array.isArray(questionResults)) {
+            questionResults.forEach(res => {
+                if (!res || !res.id) return;
+                const prev = history.questions[res.id] || { attempts: 0, correct: 0, lastResult: "incorrect", lastSeen: now };
+                history.questions[res.id] = {
+                    attempts: (prev.attempts || 0) + 1,
+                    correct: (prev.correct || 0) + (res.correct ? 1 : 0),
+                    lastResult: res.correct ? "correct" : "incorrect",
+                    lastSeen: now,
+                };
+            });
+        }
+
+        if (total > 0) {
+            const pct = Math.round((score / total) * 100);
+            history.sessions.push({ ts: now, mode: mode || "practice", score, total, pct });
+            if (history.sessions.length > 20) {
+                history.sessions = history.sessions.slice(-20);
+            }
+        }
+
+        safeLocalStorageSet(key, JSON.stringify(history));
+    },
+
+    getCourseHistory(courseName) {
+        const empty = { questions: {}, sessions: [] };
+        if (!courseName) return empty;
+        const key = `lern_history_${courseName}`;
+        const stored = localStorage.getItem(key);
+        if (!stored) return empty;
+        try {
+            const parsed = JSON.parse(stored);
+            if (!parsed || typeof parsed !== "object") return empty;
+            return {
+                questions: (parsed.questions && typeof parsed.questions === "object") ? parsed.questions : {},
+                sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            };
+        } catch (e) {
+            console.warn(`[Storage] Failed to parse course history for ${courseName}:`, e);
+            return empty;
+        }
+    },
+
+    resetCourseHistory(courseName) {
+        if (!courseName) return;
+        localStorage.removeItem(`lern_history_${courseName}`);
+    },
+
     resetCumulativeStats(courseName) {
         localStorage.removeItem(`lern_cumulative_stats_${courseName}`);
+        this.resetCourseHistory(courseName);
     },
 
     migrateAndCleanup() {
@@ -255,6 +312,12 @@ export const State = {
             }
             else if (key.startsWith("lern_cumulative_stats_")) {
                 const courseName = key.replace("lern_cumulative_stats_", "");
+                if (!currentCourses.has(courseName)) {
+                    keysToRemove.push(key);
+                }
+            }
+            else if (key.startsWith("lern_history_")) {
+                const courseName = key.replace("lern_history_", "");
                 if (!currentCourses.has(courseName)) {
                     keysToRemove.push(key);
                 }

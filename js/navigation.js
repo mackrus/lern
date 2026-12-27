@@ -1,6 +1,7 @@
 import { State } from "./state.js";
 import { UI, translate, attachTwoStepConfirm } from "./ui.js";
 import { ThemeManager } from "./theme.js";
+import { Progress, getCourseSummary } from "./progress.js";
 import { Renderer } from "./render.js";
 import { escapeHtml } from "./html.js";
 import {
@@ -15,7 +16,11 @@ import {
     is_graded,
     get_current_question_index,
     set_question_index,
-    grade_quiz
+    grade_quiz,
+    get_score,
+    get_total_questions,
+    get_topic_stats_json,
+    get_incorrect_indices
 } from "../pkg/lern.js";
 
 export const Navigation = {
@@ -53,6 +58,14 @@ export const Navigation = {
 
         this._isApplyingHash = true;
         try {
+            if (route === "progress") {
+                if (category) {
+                    await Progress.showCourseDetail(category);
+                } else {
+                    await Progress.showOverview();
+                }
+                return true;
+            }
             if (route === "category" && category && State.coursesData?.[category]) {
                 this.showCategoryCourses(category);
                 return true;
@@ -85,7 +98,8 @@ export const Navigation = {
             "topic-selection", 
             "quiz", 
             "biology-mode-selection",
-            "python-sandbox-view"
+            "python-sandbox-view",
+            "progress-view"
         ];
         sections.forEach(id => {
             const el = document.getElementById(id);
@@ -205,9 +219,14 @@ export const Navigation = {
             const isSe = courseName === "Växtkännedom (Svenska)";
             const badgeText = isInProgress ? translate("in_progress", isSe) : "";
             const qCount = courseInfo.question_count ?? courseInfo.data?.length ?? 0;
-            const countLabel = qCount > 0
-                ? `${qCount} ${isSe ? (qCount === 1 ? "fråga" : "frågor") : (qCount === 1 ? "question" : "questions")}`
-                : "";
+            const rawStats = State.getCumulativeStats(courseName);
+            const rawHistory = State.getCourseHistory(courseName);
+            const summary = getCourseSummary(courseName, courseInfo, rawStats, rawHistory);
+            const countLabel = summary.hasData
+                ? `${summary.overallPct !== null ? `${summary.overallPct}% · ` : ""}${summary.seenCount}/${qCount || summary.seenCount}`
+                : (qCount > 0
+                    ? `${qCount} ${isSe ? (qCount === 1 ? "fråga" : "frågor") : (qCount === 1 ? "question" : "questions")}`
+                    : "");
 
             if (courseInfo.description || countLabel) {
                 btn.classList.add("mode-btn");
@@ -253,15 +272,17 @@ export const Navigation = {
             
             row.appendChild(btn);
 
-            // Cumulative Stats Button
-            if (State.getCumulativeStats(courseName)) {
+            // Cumulative Progress Button
+            if (summary.hasData) {
                 const statsBtn = document.createElement("button");
                 statsBtn.className = "alternative";
                 statsBtn.style.width = "auto";
-                statsBtn.innerText = "📈";
+                statsBtn.style.fontSize = "0.85rem";
+                statsBtn.style.padding = "0 1rem";
+                statsBtn.innerText = isSe ? "Framsteg" : "Progress";
                 statsBtn.onclick = (e) => {
                     e.stopPropagation();
-                    this.showCumulativeStatsView(courseName);
+                    Progress.showCourseDetail(courseName);
                 };
                 row.appendChild(statsBtn);
             }
@@ -440,6 +461,14 @@ export const Navigation = {
                     const med = fullQuestions.filter(q => q.difficulty === "medium");
                     const combined = [...hard, ...med];
                     questions = (combined.length > 0 ? combined : fullQuestions).slice(0, 6);
+                } else if (mode === "missed") {
+                    const history = State.getCourseHistory(courseName);
+                    const missedPool = allQuestions.filter(q => q?.id && history.questions[q.id]?.lastResult === "incorrect");
+                    questions = shuffle(missedPool.length > 0 ? missedPool : allQuestions);
+                } else if (mode === "unseen") {
+                    const history = State.getCourseHistory(courseName);
+                    const unseenPool = allQuestions.filter(q => q?.id && !history.questions[q.id]);
+                    questions = shuffle(unseenPool.length > 0 ? unseenPool : allQuestions);
                 } else if (mode === "exam") {
                     const pool = fullQuestions.filter(q => q.label === "exam");
                     questions = pool.length > 0 ? pool : fullQuestions;
@@ -503,6 +532,14 @@ export const Navigation = {
                     const medPool = shuffle(allQuestions.filter(q => q.difficulty === "medium"));
                     const combined = [...hardPool, ...medPool];
                     questions = (combined.length > 0 ? combined : shuffle(allQuestions)).slice(0, 6);
+                } else if (mode === "missed") {
+                    const history = State.getCourseHistory(courseName);
+                    const missedPool = allQuestions.filter(q => q?.id && history.questions[q.id]?.lastResult === "incorrect");
+                    questions = shuffle(missedPool.length > 0 ? missedPool : allQuestions);
+                } else if (mode === "unseen") {
+                    const history = State.getCourseHistory(courseName);
+                    const unseenPool = allQuestions.filter(q => q?.id && !history.questions[q.id]);
+                    questions = shuffle(unseenPool.length > 0 ? unseenPool : allQuestions);
                 } else if (mode === "exam") {
                     const examPool = allQuestions.filter(q => q.label === "exam");
                     const pool = examPool.length > 0 ? examPool : allQuestions;
@@ -567,6 +604,23 @@ export const Navigation = {
                     alert("Time is up! Submitting exam.");
                     Renderer.resolveNumericalAnswers();
                     grade_quiz();
+                    if (!(State.currentSavedState && State.currentSavedState.statsUpdated)) {
+                        const statsJson = get_topic_stats_json();
+                        if (statsJson) {
+                            State.updateCumulativeStats(State.currentCourse, JSON.parse(statsJson));
+                        }
+                        const incorrectSet = new Set(Array.from(get_incorrect_indices() || []));
+                        const questionResults = (State.currentQuestionsList || [])
+                            .map((q, idx) => (q && q.id ? { id: q.id, correct: !incorrectSet.has(idx) } : null))
+                            .filter(Boolean);
+                        State.recordQuizHistory(State.currentCourse, {
+                            mode: State.currentMode,
+                            score: get_score(),
+                            total: get_total_questions(),
+                            questionResults,
+                        });
+                        if (State.currentSavedState) State.currentSavedState.statsUpdated = true;
+                    }
                     State.save();
                     Renderer.renderQuiz();
                 }
@@ -585,49 +639,7 @@ export const Navigation = {
     },
 
     showCumulativeStatsView(courseName) {
-        const modal = document.getElementById("stats-modal");
-        const title = document.getElementById("stats-course-title");
-        const list = document.getElementById("cumulative-topic-list");
-        const closeBtn = document.getElementById("close-stats-btn");
-        const resetBtn = document.getElementById("reset-stats-btn");
-
-        const isSe = courseName === "Växtkännedom (Svenska)";
-        title.innerText = `${courseName} - ${translate("overall_progress", isSe)}`;
-        list.innerHTML = "";
-
-        const stats = State.getCumulativeStats(courseName);
-        if (!stats) {
-            const noStatsMsg = isSe ? "Ingen statistik registrerad ännu." : "No stats recorded yet.";
-            list.innerHTML = `<p style='text-align: center; opacity: 0.7;'>${noStatsMsg}</p>`;
-        } else {
-            Object.keys(stats).sort().forEach(topic => {
-                const data = stats[topic];
-                const p = Math.round((data.correct / data.total) * 100);
-                const row = document.createElement("div");
-                row.className = "stat-row";
-                row.innerHTML = `
-                    <div class="stat-header"><span>${escapeHtml(topic)}</span><span>${data.correct}/${data.total} (${p}%)</span></div>
-                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: ${p}%"></div></div>
-                `;
-                list.appendChild(row);
-            });
-        }
-
-        resetBtn.innerText = translate("reset_all_stats", isSe);
-
-        modal.style.display = "block";
-        document.body.style.overflow = "hidden";
-        closeBtn.onclick = () => {
-            modal.style.display = "none";
-            document.body.style.overflow = "auto";
-        };
-        attachTwoStepConfirm(resetBtn, {
-            confirmLabel: isSe ? "Klicka igen för att nollställa" : "Click again to reset stats",
-            onConfirm: () => {
-                State.resetCumulativeStats(courseName);
-                this.showCumulativeStatsView(courseName);
-            },
-        });
+        return Progress.showCourseDetail(courseName);
     },
 
     renderBiologyModeSelector(courseName) {
