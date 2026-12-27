@@ -195,6 +195,25 @@ export function createResultsRenderer(diffStrings, evaluateTextAnswer) {
 
             incorrectReview.style.display = "block";
             incorrectList.innerHTML = "";
+            if (this._reviewObserver) {
+                this._reviewObserver.disconnect();
+                this._reviewObserver = null;
+            }
+            const useObserver = typeof IntersectionObserver !== "undefined";
+            const observer = useObserver
+                ? new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        obs.unobserve(entry.target);
+                        if (typeof entry.target._renderReviewCard === "function") {
+                            entry.target._renderReviewCard();
+                        }
+                    });
+                }, { rootMargin: "300px" })
+                : null;
+            if (observer) this._reviewObserver = observer;
+            const fallbackQueue = [];
+
             incorrectIndices.forEach(idx => {
                 const item = document.createElement("div");
                 item.className = "incorrect-item";
@@ -290,46 +309,72 @@ export function createResultsRenderer(diffStrings, evaluateTextAnswer) {
                 `;
                 incorrectList.appendChild(item);
 
-                const reviewQuestion = item.querySelector(".review-question");
-                if (reviewQuestion && question?.question_raw) {
-                    typstWasm.compile(question.question_raw, "question").then(result => {
-                        if (result?.svg) {
-                            reviewQuestion.innerHTML = result.svg;
-                            UI.fixSvgs();
-                        } else {
+                let rendered = false;
+                const renderCard = async () => {
+                    if (rendered) return;
+                    rendered = true;
+                    const reviewQuestion = item.querySelector(".review-question");
+                    if (reviewQuestion && question?.question_raw) {
+                        try {
+                            const result = await typstWasm.compile(question.question_raw, "question");
+                            if (result?.svg) {
+                                reviewQuestion.innerHTML = result.svg;
+                                UI.fixSvgs();
+                            } else {
+                                reviewQuestion.innerText = "Rendering unavailable";
+                            }
+                        } catch {
                             reviewQuestion.innerText = "Rendering unavailable";
                         }
-                    }).catch(() => {
-                        reviewQuestion.innerText = "Rendering unavailable";
-                    });
-                }
-                const reviewExplanation = item.querySelector(".review-explanation");
-                if (reviewExplanation && question?.explanation_raw) {
-                    typstWasm.compile(question.explanation_raw, "study").then(result => {
-                        if (result?.svg) {
-                            reviewExplanation.innerHTML = result.svg;
-                            UI.fixSvgs();
-                        } else {
+                    }
+                    const reviewExplanation = item.querySelector(".review-explanation");
+                    if (reviewExplanation && question?.explanation_raw) {
+                        try {
+                            const result = await typstWasm.compile(question.explanation_raw, "study");
+                            if (result?.svg) {
+                                reviewExplanation.innerHTML = result.svg;
+                                UI.fixSvgs();
+                            } else {
+                                reviewExplanation.innerText = "Rendering unavailable";
+                            }
+                        } catch {
                             reviewExplanation.innerText = "Rendering unavailable";
                         }
-                    }).catch(() => {
-                        reviewExplanation.innerText = "Rendering unavailable";
-                    });
-                }
-                const reviewAnswer = item.querySelector(".review-user-answer");
-                if (reviewAnswer && selectedAlternativeRaw) {
-                    typstWasm.compile(selectedAlternativeRaw, "alternative").then(result => {
-                        if (result?.svg) {
-                            reviewAnswer.innerHTML = `<strong class="answer-incorrect">${result.svg}</strong>`;
-                            UI.fixSvgs();
-                        } else {
+                    }
+                    const reviewAnswer = item.querySelector(".review-user-answer");
+                    if (reviewAnswer && selectedAlternativeRaw) {
+                        try {
+                            const result = await typstWasm.compile(selectedAlternativeRaw, "alternative");
+                            if (result?.svg) {
+                                reviewAnswer.innerHTML = `<strong class="answer-incorrect">${result.svg}</strong>`;
+                                UI.fixSvgs();
+                            } else {
+                                reviewAnswer.innerText = "Rendering unavailable";
+                            }
+                        } catch {
                             reviewAnswer.innerText = "Rendering unavailable";
                         }
-                    }).catch(() => {
-                        reviewAnswer.innerText = "Rendering unavailable";
-                    });
+                    }
+                };
+
+                if (observer) {
+                    item._renderReviewCard = renderCard;
+                    observer.observe(item);
+                } else {
+                    fallbackQueue.push(renderCard);
                 }
             });
+
+            if (fallbackQueue.length > 0) {
+                const runNext = () => {
+                    const fn = fallbackQueue.shift();
+                    if (!fn) return;
+                    Promise.resolve(fn()).finally(() => {
+                        if (fallbackQueue.length > 0) setTimeout(runNext, 0);
+                    });
+                };
+                setTimeout(runNext, 0);
+            }
 
             set_question_index(savedIndex);
         },

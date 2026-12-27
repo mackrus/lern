@@ -20,6 +20,12 @@
       "description": "Master multivariable calculus: gradients, directional derivatives, Lagrange multipliers, double integrals with Jacobians, Green's, Stokes', and Divergence theorems.",
       "course_file": "courses/mathematics/multivariable_calculus.json",
       "question_count": 34
+    },
+    "Scientific Computing": {
+      "type": "static",
+      "description": "Master Scientific Computing for PDEs: energy methods, summation-by-parts (SBP-SAT), finite difference schemes, local truncation error, Fourier (von Neumann) stability, discrete maximum principle, hyperbolic systems, nonlinear conservation laws, and finite volume numerical fluxes.",
+      "course_file": "courses/mathematics/scientific_computing.json",
+      "question_count": 60
     }
   },
   "Physics": {
@@ -39,14 +45,7 @@
       "type": "static",
       "description": "Explore crystal structures, X-ray diffraction, reciprocal space, lattice vibrations, thermal properties, free-electron theory, band structure, and semiconductors.",
       "course_file": "courses/physics/solid_state_physics.json",
-      "question_count": 71,
-      "submodules": [
-        {
-          "id": "lab_exam",
-          "label": "Lab Exam Prep",
-          "button_id": "mode-lab-exam"
-        }
-      ]
+      "question_count": 85
     },
     "Thermodynamics": {
       "type": "static",

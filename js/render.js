@@ -408,15 +408,20 @@ export const Renderer = {
         
         const selectionsJson = get_selections_json();
         const selections = selectionsJson ? JSON.parse(selectionsJson) : [];
+        const graded = is_graded();
+        const incorrectSet = graded ? new Set(Array.from(get_incorrect_indices() || [])) : null;
 
         for (let i = 0; i < total; i++) {
             const num = document.createElement("div");
             num.className = "nav-num";
             num.innerText = i + 1;
             
+            if (graded && incorrectSet) {
+                num.classList.add(incorrectSet.has(i) ? "graded-incorrect" : "graded-correct");
+            }
             if (i === currentIndex) {
                 num.classList.add("current");
-            } else if (selections[i] !== null) {
+            } else if (!graded && selections[i] !== null) {
                 num.classList.add("answered");
                 if (selections[i] === "PASS") {
                     num.classList.add("passed-challenge");

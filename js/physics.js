@@ -342,7 +342,8 @@ export const Physics = {
                 alert("Please select at least one topic.");
                 return;
             }
-            Navigation.startQuiz(courseName, isLabExam ? "lab_exam_topic" : "topic", { selectedTopics: Array.from(selectedTopics) });
+            const topicMode = activeSubmodule ? `${activeSubmodule.id}_topic` : "topic";
+            Navigation.startQuiz(courseName, topicMode, { selectedTopics: Array.from(selectedTopics) });
         };
     }
 };

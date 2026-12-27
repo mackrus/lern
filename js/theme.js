@@ -95,9 +95,20 @@ export const ThemeManager = {
      * Setup light/dark mode toggling and load persisted preference.
      */
     setupThemeToggle() {
+        const MOON_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        const SUN_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+
         const toggle = document.getElementById("theme-toggle");
         const icon = document.getElementById("theme-icon");
         const body = document.body;
+
+        const applyIcon = (isLight) => {
+            if (icon) icon.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+            if (toggle) {
+                toggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+                toggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
+            }
+        };
 
         const savedTheme = localStorage.getItem("theme");
         const prefersLight = !savedTheme
@@ -106,17 +117,17 @@ export const ThemeManager = {
             && window.matchMedia("(prefers-color-scheme: light)").matches;
         if (savedTheme === "light" || prefersLight) {
             body.classList.add("light-mode");
-            if (icon) icon.innerText = "☀️";
+            applyIcon(true);
         } else {
             body.classList.remove("light-mode");
-            if (icon) icon.innerText = "🌙";
+            applyIcon(false);
         }
 
         if (toggle) {
             toggle.onclick = () => {
                 body.classList.toggle("light-mode");
                 const isLight = body.classList.contains("light-mode");
-                if (icon) icon.innerText = isLight ? "☀️" : "🌙";
+                applyIcon(isLight);
                 localStorage.setItem("theme", isLight ? "light" : "dark");
                 if (window.monaco && window.monaco.editor) {
                     window.monaco.editor.setTheme(isLight ? "vs" : "vs-dark");

@@ -1,5 +1,6 @@
 import { State } from "./state.js";
 import { UI, translate, attachTwoStepConfirm } from "./ui.js";
+import { ThemeManager } from "./theme.js";
 import { Renderer } from "./render.js";
 import { escapeHtml } from "./html.js";
 import {
@@ -127,23 +128,34 @@ export const Navigation = {
             return;
         }
 
+        const categoryList = document.createElement("div");
+        categoryList.className = "category-list";
+
         for (const categoryName in State.coursesData) {
-            const container = document.createElement("div");
-            container.className = "course-item-container";
-            container.style.marginBottom = "1.5rem";
+            const courseCount = Object.keys(State.coursesData[categoryName] || {}).length;
+            const discipline = ThemeManager.resolveDiscipline(categoryName);
 
             const btn = document.createElement("button");
-            btn.className = "alternative";
-            btn.style.width = "100%";
-            btn.innerText = categoryName;
-            
+            btn.className = "alternative category-row";
+            btn.dataset.discipline = discipline;
+            btn.innerHTML = `
+                <span class="category-row-left">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    <span class="category-row-title">${escapeHtml(categoryName)}</span>
+                </span>
+                <span class="category-row-right">
+                    <span class="meta-pill">${courseCount} ${courseCount === 1 ? "course" : "courses"}</span>
+                    <span class="category-arrow" aria-hidden="true">→</span>
+                </span>
+            `;
+
             btn.onclick = () => {
                 this.showCategoryCourses(categoryName);
             };
-            
-            container.appendChild(btn);
-            list.appendChild(container);
+
+            categoryList.appendChild(btn);
         }
+        list.appendChild(categoryList);
         window.scrollTo(0, 0);
     },
 
@@ -192,12 +204,19 @@ export const Navigation = {
 
             const isSe = courseName === "Växtkännedom (Svenska)";
             const badgeText = isInProgress ? translate("in_progress", isSe) : "";
+            const qCount = courseInfo.question_count ?? courseInfo.data?.length ?? 0;
+            const countLabel = qCount > 0
+                ? `${qCount} ${isSe ? (qCount === 1 ? "fråga" : "frågor") : (qCount === 1 ? "question" : "questions")}`
+                : "";
 
-            if (courseInfo.description) {
+            if (courseInfo.description || countLabel) {
                 btn.classList.add("mode-btn");
                 btn.innerHTML = `
-                    <span class="mode-title">${escapeHtml(courseName)}${escapeHtml(badgeText)}</span>
-                    <span class="mode-desc">${escapeHtml(courseInfo.description)}</span>
+                    <span class="mode-title-row">
+                        <span class="mode-title">${escapeHtml(courseName)}${escapeHtml(badgeText)}</span>
+                        ${countLabel ? `<span class="meta-pill">${escapeHtml(countLabel)}</span>` : ""}
+                    </span>
+                    ${courseInfo.description ? `<span class="mode-desc">${escapeHtml(courseInfo.description)}</span>` : ""}
                 `;
             } else {
                 btn.innerText = courseName + badgeText;
