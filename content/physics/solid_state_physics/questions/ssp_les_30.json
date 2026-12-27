@@ -1,0 +1,21 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Electronic Properties and Semiconductors",
+        "Electrical Transport"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "9.2 & 9.3",
+            "topic": "Mean Free Path and Temperature Dependence in Cu"
+        }
+    ],
+    "difficulty": "medium"
+}

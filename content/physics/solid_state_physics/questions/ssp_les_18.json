@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Diffraction and Reciprocal Space",
+        "X-ray Diffraction",
+        "Lattice Vibrations and Thermal Properties"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "3.4 & 5.2",
+            "topic": "Thermal Expansion Shift of Bragg Peaks"
+        }
+    ],
+    "difficulty": "medium"
+}

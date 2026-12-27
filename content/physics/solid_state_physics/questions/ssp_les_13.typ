@@ -1,0 +1,77 @@
+#import "../../../template.typ": *
+#set page(width: q_width, height: auto, margin: q_margin)
+#set text(size: q_size)
+#set list(..list_style)
+
+Both $"KCl"$ ($a = 6.29 thin "Å"$) and $"KBr"$ ($a = 6.60 thin "Å"$) crystallize in the $"NaCl"$ (rock-salt) structure. From their X-ray powder patterns below, why is the $(110)$ peak missing in both, and why is $(111)$ present in $"KBr"$ but absent in $"KCl"$?
+
+#align(center, box(width: 240pt, height: 175pt, {
+  place(top + left, line(start: (30pt, 68pt), end: (225pt, 68pt), stroke: 1.1pt + black))
+  place(top + left, line(start: (30pt, 68pt), end: (30pt, 18pt), stroke: 1.1pt + black))
+  place(top + left, dx: 185pt, dy: 20pt, text(size: 10pt, weight: "bold")[KCl])
+  place(top + left, line(start: (85.5pt, 68pt), end: (85.5pt, 26.0pt), stroke: 1.4pt + rgb("#dc2626")))
+  place(top + left, dx: 75.5pt, dy: 16.0pt, text(size: 6.5pt)[(200)])
+  place(top + left, line(start: (114.4pt, 68pt), end: (114.4pt, 38.0pt), stroke: 1.4pt + rgb("#dc2626")))
+  place(top + left, dx: 104.4pt, dy: 28.0pt, text(size: 6.5pt)[(220)])
+  place(top + left, line(start: (137.3pt, 68pt), end: (137.3pt, 56.0pt), stroke: 1.4pt + rgb("#dc2626")))
+  place(top + left, dx: 127.3pt, dy: 46.0pt, text(size: 6.5pt)[(222)])
+  place(top + left, line(start: (157.4pt, 68pt), end: (157.4pt, 61.0pt), stroke: 1.4pt + rgb("#dc2626")))
+  place(top + left, dx: 147.4pt, dy: 51.0pt, text(size: 6.5pt)[(400)])
+  place(top + left, line(start: (175.8pt, 68pt), end: (175.8pt, 53.0pt), stroke: 1.4pt + rgb("#dc2626")))
+  place(top + left, dx: 165.8pt, dy: 43.0pt, text(size: 6.5pt)[(420)])
+  place(top + left, line(start: (193.2pt, 68pt), end: (193.2pt, 59.0pt), stroke: 1.4pt + rgb("#dc2626")))
+  place(top + left, dx: 183.2pt, dy: 49.0pt, text(size: 6.5pt)[(422)])
+  place(top + left, line(start: (30pt, 140pt), end: (225pt, 140pt), stroke: 1.1pt + black))
+  place(top + left, line(start: (30pt, 140pt), end: (30pt, 88pt), stroke: 1.1pt + black))
+  place(top + left, dx: 185pt, dy: 90pt, text(size: 10pt, weight: "bold")[KBr])
+  place(top + left, line(start: (73.5pt, 140pt), end: (73.5pt, 128.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 63.5pt, dy: 118.0pt, text(size: 6.5pt)[(111)])
+  place(top + left, line(start: (82.2pt, 140pt), end: (82.2pt, 96.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 72.2pt, dy: 86.0pt, text(size: 6.5pt)[(200)])
+  place(top + left, line(start: (109.7pt, 140pt), end: (109.7pt, 109.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 99.7pt, dy: 99.0pt, text(size: 6.5pt)[(220)])
+  place(top + left, line(start: (126.3pt, 140pt), end: (126.3pt, 133.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 116.3pt, dy: 123.0pt, text(size: 6.5pt)[(311)])
+  place(top + left, line(start: (131.5pt, 140pt), end: (131.5pt, 129.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 121.5pt, dy: 119.0pt, text(size: 6.5pt)[(222)])
+  place(top + left, line(start: (150.4pt, 140pt), end: (150.4pt, 134.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 140.4pt, dy: 124.0pt, text(size: 6.5pt)[(400)])
+  place(top + left, line(start: (167.6pt, 140pt), end: (167.6pt, 124.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 157.6pt, dy: 114.0pt, text(size: 6.5pt)[(420)])
+  place(top + left, line(start: (183.8pt, 140pt), end: (183.8pt, 130.0pt), stroke: 1.4pt + rgb("#1d4ed8")))
+  place(top + left, dx: 173.8pt, dy: 120.0pt, text(size: 6.5pt)[(422)])
+  place(top + left, dx: 36.9pt, dy: 144pt, text(size: 7.5pt)[10])
+  place(top + left, dx: 60.6pt, dy: 144pt, text(size: 7.5pt)[20])
+  place(top + left, dx: 84.4pt, dy: 144pt, text(size: 7.5pt)[30])
+  place(top + left, dx: 108.1pt, dy: 144pt, text(size: 7.5pt)[40])
+  place(top + left, dx: 131.9pt, dy: 144pt, text(size: 7.5pt)[50])
+  place(top + left, dx: 155.6pt, dy: 144pt, text(size: 7.5pt)[60])
+  place(top + left, dx: 179.4pt, dy: 144pt, text(size: 7.5pt)[70])
+  place(top + left, dx: 203.1pt, dy: 144pt, text(size: 7.5pt)[80])
+  place(top + left, dx: 95pt, dy: 158pt, text(size: 9pt)[$2 theta$ (degree)])
+}))
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$(110)$ is absent because the Bravais lattice is fcc (mixed parity forbidden). For $(111)$, $S = 4 (f_+ - f_-)$: $"K"^+$ and $"Cl"^-$ are isoelectronic ($18$ electrons each, so $f_+ approx f_-$), making $(111)$ vanish in $"KCl"$, whereas $f_("Br"^-) eq.not f_("K"^+)$ leaves a weak $(111)$ peak in $"KBr"$ (weaker than $(200)$, where $S = 4(f_+ + f_-)$).
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$(110)$ is forbidden because of the two-ion basis, while $(111)$ vanishes in $"KCl"$ because $"Cl"^-$ absorbs all X-rays.
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$"KCl"$ has a simple cubic Bravais lattice while $"KBr"$ is fcc.
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$(111)$ is stronger than $(200)$ in $"KBr"$ because $f_+ - f_- > f_+ + f_-$.
+
+#expl_page(include "../explanations/ssp_les_13.typ")
+#formulae_page(include "../formulae/ssp_les_13.typ")
+#steps_page(include "../solution_steps/ssp_les_13.typ")
+#prereq_page(include "../prerequisites/ssp_les_13.typ")

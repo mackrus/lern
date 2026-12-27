@@ -1,0 +1,21 @@
+{
+    "correct_index": 3,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Linear Advection",
+        "Method of Characteristics"
+    ],
+    "references": [
+        {
+            "book": "LeVeque: Finite Volume Methods for Hyperbolic Problems (2002)",
+            "chapter": "2-12",
+            "topic": "Conservation Laws and Finite Volume Methods"
+        }
+    ],
+    "difficulty": "easy"
+}

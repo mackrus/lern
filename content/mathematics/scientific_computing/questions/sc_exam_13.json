@@ -1,0 +1,22 @@
+{
+    "correct_index": 2,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Heat Equation",
+        "Computational Stencil",
+        "Leapfrog Method"
+    ],
+    "references": [
+        {
+            "book": "Strikwerda: Finite Difference Schemes and Partial Differential Equations (2nd ed.)",
+            "chapter": "2-6",
+            "topic": "Finite Differences and von Neumann Analysis"
+        }
+    ],
+    "difficulty": "easy"
+}

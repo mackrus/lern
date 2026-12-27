@@ -1,0 +1,22 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Electronic Properties and Semiconductors",
+        "Doped Semiconductors",
+        "Intrinsic Semiconductors"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "12.3",
+            "topic": "Band Gap and Donor Ionization Energy of Ge"
+        }
+    ],
+    "difficulty": "medium"
+}

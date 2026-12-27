@@ -1,0 +1,22 @@
+{
+    "correct_index": 4,
+    "num_alternatives": 5,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Lax-Friedrichs Flux",
+        "Discrete Maximum Principle",
+        "CFL Condition"
+    ],
+    "references": [
+        {
+            "book": "LeVeque: Finite Volume Methods for Hyperbolic Problems (2002)",
+            "chapter": "3-12",
+            "topic": "Conservation Laws, Riemann Problems, and Numerical Fluxes"
+        }
+    ],
+    "difficulty": "medium"
+}

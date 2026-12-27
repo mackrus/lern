@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Energy Method",
+        "Linear Advection",
+        "Well-Posedness"
+    ],
+    "references": [
+        {
+            "book": "Gustafsson: High-Order Difference Methods for Time Dependent PDE (2008)",
+            "chapter": "2-4",
+            "topic": "Energy Method, Stability, and SBP-SAT"
+        }
+    ],
+    "difficulty": "easy"
+}

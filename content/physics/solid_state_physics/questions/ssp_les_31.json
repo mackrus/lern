@@ -1,0 +1,21 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Electronic Properties and Semiconductors",
+        "Doped Semiconductors"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "12.2 & 12.3",
+            "topic": "Carrier Density and Fermi Level in Ge"
+        }
+    ],
+    "difficulty": "medium"
+}

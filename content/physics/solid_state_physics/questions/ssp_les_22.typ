@@ -1,0 +1,57 @@
+#import "../../../template.typ": *
+#set page(width: q_width, height: auto, margin: q_margin)
+#set text(size: q_size)
+#set list(..list_style)
+
+A linear fit to the low-temperature volumetric heat capacity of cesium (bcc, $a = 6.14 thin "Å"$, $Z = 1$) gives intercept $gamma = 33 thin "J m"^(-3) "K"^(-2)$ and slope $beta = 508 thin "J m"^(-3) "K"^(-4)$. Determine $Theta_D$ and $E_F$ from this fit, and compare $E_F$ with the free-electron value $E_F^("fe") = (planck^2 (3 pi^2 n)^(2/3)) / (2 m_e)$.
+
+#align(center, box(width: 245pt, height: 180pt, {
+  place(top + left, line(start: (45pt, 148.0pt), end: (225pt, 148.0pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 18pt, dy: 143.0pt, text(size: 8pt)[0])
+  place(top + left, line(start: (45pt, 110.8pt), end: (225pt, 110.8pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 18pt, dy: 105.8pt, text(size: 8pt)[60])
+  place(top + left, line(start: (45pt, 73.6pt), end: (225pt, 73.6pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 18pt, dy: 68.6pt, text(size: 8pt)[120])
+  place(top + left, line(start: (45pt, 36.4pt), end: (225pt, 36.4pt), stroke: 0.4pt + rgb("#cbd5e1")))
+  place(top + left, dx: 18pt, dy: 31.4pt, text(size: 8pt)[180])
+  place(top + left, dx: 39.0pt, dy: 152pt, text(size: 8pt)[0])
+  place(top + left, dx: 99.0pt, dy: 152pt, text(size: 8pt)[0.1])
+  place(top + left, dx: 159.0pt, dy: 152pt, text(size: 8pt)[0.2])
+  place(top + left, dx: 219.0pt, dy: 152pt, text(size: 8pt)[0.3])
+  place(top + left, line(start: (45pt, 148pt), end: (228pt, 148pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (45pt, 148pt), end: (45pt, 20pt), stroke: 1.2pt + black))
+  place(top + left, line(start: (45.00pt, 127.54pt), end: (75.00pt, 111.79pt), stroke: 1.7pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (75.00pt, 111.79pt), end: (105.00pt, 96.04pt), stroke: 1.7pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (105.00pt, 96.04pt), end: (135.00pt, 80.30pt), stroke: 1.7pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (135.00pt, 80.30pt), end: (165.00pt, 64.55pt), stroke: 1.7pt + rgb("#1d4ed8")))
+  place(top + left, line(start: (165.00pt, 64.55pt), end: (195.00pt, 48.80pt), stroke: 1.7pt + rgb("#1d4ed8")))
+  place(top + left, dx: 105pt, dy: 120pt, text(size: 8pt, fill: rgb("#1d4ed8"))[$beta = 508$])
+  place(top + left, dx: 52pt, dy: 126pt, text(size: 8pt, fill: rgb("#dc2626"))[$gamma = 33$])
+  place(top + left, dx: 118pt, dy: 165pt, text(size: 9pt)[$T^2$ ($"K"^2$)])
+  place(top + left, dx: 2pt, dy: 4pt, text(size: 8.5pt)[$C_V / T$ ($"J m"^(-3) "K"^(-2)$)])
+}))
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$Theta_D approx 38 thin "K"$, $E_F approx 1.54 thin "eV"$ (agrees closely with $E_F^("fe") = 1.54 thin "eV"$)
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$Theta_D approx 76 thin "K"$, $E_F approx 3.08 thin "eV"$ (twice $E_F^("fe")$)
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$Theta_D approx 38 thin "K"$, $E_F approx 3.08 thin "eV"$ (twice $E_F^("fe")$)
+
+#pagebreak()
+#set page(width: a_width, margin: a_margin)
+#set text(size: a_size)
+$Theta_D approx 120 thin "K"$, $E_F approx 0.77 thin "eV"$ (half $E_F^("fe")$)
+
+#expl_page(include "../explanations/ssp_les_22.typ")
+#formulae_page(include "../formulae/ssp_les_22.typ")
+#steps_page(include "../solution_steps/ssp_les_22.typ")
+#prereq_page(include "../prerequisites/ssp_les_22.typ")

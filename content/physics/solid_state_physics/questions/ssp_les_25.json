@@ -1,0 +1,21 @@
+{
+    "correct_index": 0,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Electronic Properties and Semiconductors",
+        "Free Electron Model"
+    ],
+    "references": [
+        {
+            "book": "Ibach & Lüth: Solid-State Physics (4th ed.)",
+            "chapter": "6.1",
+            "topic": "Density of States in 1D vs 3D"
+        }
+    ],
+    "difficulty": "medium"
+}

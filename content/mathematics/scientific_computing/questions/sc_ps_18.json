@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Nonlinear Conservation Laws",
+        "Characteristics",
+        "Boundary Conditions"
+    ],
+    "references": [
+        {
+            "book": "LeVeque: Finite Volume Methods for Hyperbolic Problems (2002)",
+            "chapter": "2-12",
+            "topic": "Conservation Laws and Finite Volume Methods"
+        }
+    ],
+    "difficulty": "easy"
+}

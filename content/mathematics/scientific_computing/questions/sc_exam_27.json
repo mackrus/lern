@@ -1,0 +1,22 @@
+{
+    "correct_index": 3,
+    "num_alternatives": 5,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Lax-Wendroff",
+        "Variable Speed Advection",
+        "Numerical Computation"
+    ],
+    "references": [
+        {
+            "book": "LeVeque: Finite Difference Methods for Ordinary and Partial Differential Equations (2007)",
+            "chapter": "9-10",
+            "topic": "Advection, Dispersion, and Stability"
+        }
+    ],
+    "difficulty": "hard"
+}

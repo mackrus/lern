@@ -1,0 +1,22 @@
+{
+    "correct_index": 2,
+    "num_alternatives": 5,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Discrete Maximum Principle",
+        "Robin Boundary Conditions",
+        "Heat Equation"
+    ],
+    "references": [
+        {
+            "book": "Morton & Mayers: Numerical Solution of Partial Differential Equations (2nd ed.)",
+            "chapter": "2-4",
+            "topic": "Maximum Principles and Parabolic Schemes"
+        }
+    ],
+    "difficulty": "hard"
+}

@@ -1,0 +1,22 @@
+{
+    "correct_index": 2,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "Finite Volume Methods",
+        "Roe Flux",
+        "Engquist-Osher Flux"
+    ],
+    "references": [
+        {
+            "book": "LeVeque: Finite Volume Methods for Hyperbolic Problems (2002)",
+            "chapter": "3-12",
+            "topic": "Conservation Laws, Riemann Problems, and Numerical Fluxes"
+        }
+    ],
+    "difficulty": "hard"
+}

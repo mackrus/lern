@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Heat Equation",
+        "Backward Euler",
+        "Stability"
+    ],
+    "references": [
+        {
+            "book": "Morton & Mayers: Numerical Solution of Partial Differential Equations (2nd ed.)",
+            "chapter": "2-4",
+            "topic": "Maximum Principles and Stability"
+        }
+    ],
+    "difficulty": "easy"
+}

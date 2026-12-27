@@ -1,0 +1,22 @@
+{
+    "correct_index": 2,
+    "num_alternatives": 5,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "exam",
+    "topics": [
+        "von Neumann Stability",
+        "Backward Euler",
+        "2D Heat Equation"
+    ],
+    "references": [
+        {
+            "book": "Strikwerda: Finite Difference Schemes and Partial Differential Equations (2nd ed.)",
+            "chapter": "3-6",
+            "topic": "von Neumann Stability and Advection Schemes"
+        }
+    ],
+    "difficulty": "easy"
+}

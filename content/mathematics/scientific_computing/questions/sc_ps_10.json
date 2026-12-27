@@ -1,0 +1,22 @@
+{
+    "correct_index": 1,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "Lax-Friedrichs Scheme",
+        "von Neumann Stability",
+        "Linear Advection"
+    ],
+    "references": [
+        {
+            "book": "Strikwerda: Finite Difference Schemes and Partial Differential Equations (2nd ed.)",
+            "chapter": "1-6",
+            "topic": "Finite Differences, Consistency, and Stability"
+        }
+    ],
+    "difficulty": "medium"
+}

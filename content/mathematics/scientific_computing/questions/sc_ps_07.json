@@ -1,0 +1,22 @@
+{
+    "correct_index": 2,
+    "num_alternatives": 4,
+    "has_explanation": true,
+    "has_formulae": true,
+    "has_solution_steps": true,
+    "has_prerequisites": true,
+    "label": "practice",
+    "topics": [
+        "2D Heat Equation",
+        "Discrete Maximum Principle",
+        "Matrix Properties"
+    ],
+    "references": [
+        {
+            "book": "Morton & Mayers: Numerical Solution of Partial Differential Equations (2nd ed.)",
+            "chapter": "2-4",
+            "topic": "Maximum Principles and Stability"
+        }
+    ],
+    "difficulty": "medium"
+}

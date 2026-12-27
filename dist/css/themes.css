@@ -6,129 +6,154 @@
    Default / Neutral Theme (Root Menu & Global Fallback)
    -------------------------------------------------------------------------- */
 :root {
-    --bg-color: #000000;
-    --text-color: #ffffff;
-    --surface-color: #000000;
-    --hover-color: #111111;
-    --border-color: #222222;
-    --prereq-bg: #000000;
-    --prereq-border: #222222;
+    --bg-color: #09090b;
+    --text-color: #f4f4f5;
+    --surface-color: #121216;
+    --hover-color: #1c1c22;
+    --border-color: #27272f;
+    --prereq-bg: #0f0f13;
+    --prereq-border: #27272f;
     --svg-filter: invert(1) hue-rotate(180deg);
     --header-color: #ffffff;
-    --accent-color: #ffffff;
-    --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    --accent-color: #e4e4e7;
+    --muted-text: rgba(255, 255, 255, 0.62);
+
+    /* Semantic feedback tokens (dark defaults) */
+    --color-success: #34d399;
+    --color-success-bg: rgba(52, 211, 153, 0.12);
+    --color-danger: #f87171;
+    --color-danger-bg: rgba(248, 113, 113, 0.12);
+    --color-warning: #fbbf24;
+    --color-warning-bg: rgba(251, 191, 36, 0.12);
+
+    /* Discipline swatches for root menu cards */
+    --swatch-mathematics: #e11d48;
+    --swatch-physics: #2563eb;
+    --swatch-biology: #16a34a;
+    --swatch-programming: #d97706;
+
+    --theme-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 body.light-mode {
-    --bg-color: #ffffff;
-    --text-color: #1a1a1a;
-    --surface-color: #f5f5f5;
-    --hover-color: #e5e5e5;
-    --border-color: #d0d0d0;
-    --prereq-bg: #fafafa;
-    --prereq-border: #e0e0e0;
+    --bg-color: #fafafa;
+    --text-color: #18181b;
+    --surface-color: #f1f1f4;
+    --hover-color: #e6e6eb;
+    --border-color: #d4d4dc;
+    --prereq-bg: #f5f5f8;
+    --prereq-border: #d4d4dc;
     --svg-filter: none;
-    --header-color: #000000;
-    --accent-color: #000000;
+    --header-color: #09090b;
+    --accent-color: #18181b;
+    --muted-text: rgba(24, 24, 27, 0.65);
+
+    /* Semantic feedback tokens (light defaults) */
+    --color-success: #059669;
+    --color-success-bg: rgba(5, 150, 105, 0.10);
+    --color-danger: #dc2626;
+    --color-danger-bg: rgba(220, 38, 38, 0.10);
+    --color-warning: #d97706;
+    --color-warning-bg: rgba(217, 119, 6, 0.10);
 }
 
 /* --------------------------------------------------------------------------
    Mathematics Mode
-   - Dark: Dark Burgundy (deep rich wine)
-   - Bright: Ferrari Red (bold racing red)
+   - Dark: Deep Burgundy with elevated wine surface
+   - Light: Soft rose-tinted paper with burgundy ink & accent
    -------------------------------------------------------------------------- */
 body.math-mode {
-    --bg-color: #240308; /* Dark Burgundy */
+    --bg-color: #1c0408;
     --text-color: #ffebee;
-    --surface-color: #240308;
-    --hover-color: #3b0710;
-    --border-color: #5c111c;
-    --prereq-bg: #1c0206;
-    --prereq-border: #5c111c;
-    --header-color: #ff4d6a;
+    --surface-color: #27070d;
+    --hover-color: #380b14;
+    --border-color: #541521;
+    --prereq-bg: #21050a;
+    --prereq-border: #541521;
+    --header-color: #ff6b81;
     --accent-color: #ff4d6a;
     --svg-filter: invert(1);
 }
 
 body.math-mode.light-mode {
-    --bg-color: #c4151c; /* Ferrari Red */
-    --text-color: #ffffff;
-    --surface-color: #b01017;
-    --hover-color: #d62028;
-    --border-color: #ff6e77;
-    --prereq-bg: #9c0c12;
-    --prereq-border: #ff6e77;
-    --header-color: #ffffff;
-    --accent-color: #ffebee;
-    --svg-filter: invert(1);
+    --bg-color: #fdf7f7;
+    --text-color: #241013;
+    --surface-color: #f6eaea;
+    --hover-color: #eedcdc;
+    --border-color: #dfc3c6;
+    --prereq-bg: #faf1f1;
+    --prereq-border: #dfc3c6;
+    --header-color: #9f1239;
+    --accent-color: #be123c;
+    --svg-filter: none;
 }
 
 /* --------------------------------------------------------------------------
    Physics Mode
-   - Dark: Midnight Blue (deep navy)
-   - Bright: Electric Blue (vibrant azure/cerulean)
+   - Dark: Midnight Blue with elevated navy surface
+   - Light: Cool slate-paper with deep cobalt accent
    -------------------------------------------------------------------------- */
 body.physics-mode {
-    --bg-color: #051329; /* Midnight Blue */
+    --bg-color: #051124;
     --text-color: #e6f1ff;
-    --surface-color: #051329;
-    --hover-color: #0e2447;
-    --border-color: #1a4279;
-    --prereq-bg: #030d1d;
-    --prereq-border: #1a4279;
+    --surface-color: #0a1b36;
+    --hover-color: #11284d;
+    --border-color: #1e3f73;
+    --prereq-bg: #07152b;
+    --prereq-border: #1e3f73;
     --header-color: #38bdf8;
     --accent-color: #38bdf8;
     --svg-filter: invert(1);
 }
 
 body.physics-mode.light-mode {
-    --bg-color: #005fc4; /* Electric Blue */
-    --text-color: #ffffff;
-    --surface-color: #0050a6;
-    --hover-color: #1472dc;
-    --border-color: #6bb0ff;
-    --prereq-bg: #00428a;
-    --prereq-border: #6bb0ff;
-    --header-color: #ffffff;
-    --accent-color: #e0f2fe;
-    --svg-filter: invert(1);
+    --bg-color: #f5f9ff;
+    --text-color: #0f1d35;
+    --surface-color: #eaf2ff;
+    --hover-color: #dce8fe;
+    --border-color: #bfd5f7;
+    --prereq-bg: #f0f6ff;
+    --prereq-border: #bfd5f7;
+    --header-color: #1d4ed8;
+    --accent-color: #2563eb;
+    --svg-filter: none;
 }
 
 /* --------------------------------------------------------------------------
    Biology Mode
-   - Dark: Deepest green
-   - Bright: Lush forest green
+   - Dark: Deep forest night with elevated moss surface
+   - Light: Soft sage-paper with forest green accent
    -------------------------------------------------------------------------- */
 body.biology-mode {
-    --bg-color: #040d04; /* Night: Deepest green */
-    --text-color: #d1ffd1;
-    --surface-color: #040d04;
-    --hover-color: #0a1f0a;
-    --border-color: #1a3a1a;
-    --prereq-bg: #040d04;
-    --prereq-border: #1a3a1a;
-    --header-color: #44ff44;
-    --accent-color: #44ff44;
+    --bg-color: #040d06;
+    --text-color: #dcfce7;
+    --surface-color: #0a180d;
+    --hover-color: #122816;
+    --border-color: #1e4024;
+    --prereq-bg: #071209;
+    --prereq-border: #1e4024;
+    --header-color: #4ade80;
+    --accent-color: #4ade80;
     --svg-filter: invert(1);
 }
 
 body.biology-mode.light-mode {
-    --bg-color: #1a331a; /* Day: Lush forest green */
-    --text-color: #f0fff0;
-    --surface-color: #1a331a;
-    --hover-color: #254a25;
-    --border-color: #3d6b3d;
-    --prereq-bg: #1a331a;
-    --prereq-border: #3d6b3d;
-    --header-color: #74ff74;
-    --accent-color: #74ff74;
-    --svg-filter: invert(1);
+    --bg-color: #f4faf5;
+    --text-color: #0f2414;
+    --surface-color: #e7f4e9;
+    --hover-color: #d6ebd9;
+    --border-color: #b7d9bc;
+    --prereq-bg: #edf7ef;
+    --prereq-border: #b7d9bc;
+    --header-color: #15803d;
+    --accent-color: #16a34a;
+    --svg-filter: none;
 }
 
 /* --------------------------------------------------------------------------
    Programming Mode
    - Dark: Obsidian Slate with Warm Amber-Gold Terminal Accent
-   - Bright: Solarized Warm Ivory with Deep Bronze Accent
+   - Light: Solarized Warm Ivory with Deep Bronze Accent
    -------------------------------------------------------------------------- */
 body.programming-mode {
     --bg-color: #0d1017;
@@ -157,42 +182,41 @@ body.programming-mode.light-mode {
 }
 
 /* --------------------------------------------------------------------------
-   Discipline Header Typography for lern Logo
+   Discipline Header Typography for lern Logo (unified JetBrains Mono UI)
    -------------------------------------------------------------------------- */
 body.programming-mode .lern-anim {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: bold;
-    letter-spacing: 0.12em;
-    text-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    font-family: var(--font-ui);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--accent-color) 35%, transparent);
     color: var(--header-color);
-    transition: all 0.5s ease;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 body.biology-mode .lern-anim {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px var(--accent-color);
+    font-family: var(--font-ui);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--header-color);
-    transition: all 0.5s ease;
+    transition: color 0.3s ease;
 }
 
 body.math-mode .lern-anim {
-    font-family: 'Merriweather', serif;
-    font-style: italic;
+    font-family: var(--font-ui);
+    font-style: normal;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px var(--accent-color);
+    letter-spacing: -0.02em;
     color: var(--header-color);
-    transition: all 0.5s ease;
+    transition: color 0.3s ease;
 }
 
 body.physics-mode .lern-anim {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: bold;
-    letter-spacing: 0.15em;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px var(--accent-color);
+    font-family: var(--font-ui);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--header-color);
-    transition: all 0.5s ease;
+    transition: color 0.3s ease;
 }
