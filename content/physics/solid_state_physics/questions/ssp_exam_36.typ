@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-From the same tabulated low-temperature heat capacity data for $"KCl"$ (A) and $"K"$ (B):
+From the tabulated low-temperature heat capacity data for $"KCl"$ (A) and $"K"$ (B):
 
 #align(center, table(
   columns: 8,

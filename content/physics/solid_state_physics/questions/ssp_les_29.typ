@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-A copper wire of diameter $d = 2.0 thin "mm"$ carries a steady current $I = 5.0 thin "A"$. Taking the free-electron density of copper as $n = 8.59 times 10^(28) thin "m"^(-3)$ ($a = 3.61 thin "Å"$, fcc, $Z = 1$), what is the drift velocity $v_d$ of the conduction electrons, and roughly how long does it take one electron to drift $1.0 thin "m"$ along the wire?
+A copper wire of diameter $d = 2.0 thin "mm"$ carries a steady current $I = 5.0 thin "A"$. Taking the free-electron density of copper as $n = 8.50 times 10^(28) thin "m"^(-3)$ ($a = 3.61 thin "Å"$, fcc, $Z = 1$), what is the drift velocity $v_d$ of the conduction electrons, and roughly how long does it take one electron to drift $1.0 thin "m"$ along the wire?
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

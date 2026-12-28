@@ -3,12 +3,12 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-Using the low-temperature copper fit from the previous problem ($gamma = 6.97 times 10^(-4) thin "J mol"^(-1) "K"^(-2)$, $Theta_D = 343 thin "K"$), determine the molar heat capacity of copper at $T = 600 thin "K"$.
+A copper sample has low-temperature heat-capacity parameters $gamma = 6.97 times 10^(-4) thin "J mol"^(-1) "K"^(-2)$ and $Theta_D = 343 thin "K"$. Using the Dulong–Petit high-temperature limit for the lattice plus the electronic contribution, determine the molar heat capacity of copper at $T = 600 thin "K"$.
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-$24.94 thin "J mol"^(-1) "K"^(-1)$
+$12.47 thin "J mol"^(-1) "K"^(-1)$
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

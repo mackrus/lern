@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-For the same copper wire ($n = 8.59 times 10^(28) thin "m"^(-3)$, Fermi velocity $v_F = 1.57 times 10^6 thin "m/s"$), the resistivity drops from $rho = 1.7 times 10^(-8) thin Omega thin "m"$ at $300 thin "K"$ to $rho = 0.20 times 10^(-8) thin Omega thin "m"$ at $77 thin "K"$. What are the mean free paths $l$ at $300 thin "K"$ and $77 thin "K"$, and why does the drift velocity stay constant for the same current $I$?
+For a copper wire ($n = 8.50 times 10^(28) thin "m"^(-3)$, Fermi velocity $v_F = 1.57 times 10^6 thin "m/s"$), the resistivity drops from $rho = 1.7 times 10^(-8) thin Omega thin "m"$ at $300 thin "K"$ to $rho = 0.20 times 10^(-8) thin Omega thin "m"$ at $77 thin "K"$. What are the mean free paths $l$ at $300 thin "K"$ and $77 thin "K"$, and why does the drift velocity stay constant for the same current $I$?
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

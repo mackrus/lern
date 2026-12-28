@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-The plot shows $ln(n / "cm"^(-3))$ versus $1 / T$ for intrinsic (black) and $n$-doped (blue) germanium. Using points A ($33.6, 2.21 times 10^(-3)$), B ($30.0, 3.14 times 10^(-3)$), C ($30.9, 0.0833$), and D ($29.0, 0.111$), determine the band gap $E_g$ and the donor ionization energy $E_d$.
+The plot shows $ln(n / "cm"^(-3))$ versus $1 / T$ for intrinsic (black) and $n$-doped (blue) germanium. Using points A ($1 / T = 2.21 times 10^(-3) thin "K"^(-1)$, $ln n = 33.6$), B ($1 / T = 3.14 times 10^(-3) thin "K"^(-1)$, $ln n = 30.0$), C ($1 / T = 0.0833 thin "K"^(-1)$, $ln n = 30.9$), and D ($1 / T = 0.111 thin "K"^(-1)$, $ln n = 29.0$), determine the band gap $E_g$ and the donor ionization energy $E_d$.
 
 #align(center, box(width: 245pt, height: 180pt, {
   place(top + left, line(start: (40pt, 145.0pt), end: (225pt, 145.0pt), stroke: 0.4pt + rgb("#cbd5e1")))

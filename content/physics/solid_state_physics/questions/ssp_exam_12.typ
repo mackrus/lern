@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-In a Laue experiment using a wide range of X-ray wavelengths, the diffraction from the $(111)$ planes of platinum ($"Pt"$, fcc structure with $a = 3.92 thin "Å"$) is found at a Bragg angle $theta = 35.2 degree$. Determine the wavelength of the incident X-ray.
+In a Laue experiment using a wide range of X-ray wavelengths, the first-order ($n = 1$) diffraction from the $(111)$ planes of platinum ($"Pt"$, fcc structure with $a = 3.92 thin "Å"$) is found at a Bragg angle $theta = 35.2 degree$. Determine the wavelength of the incident X-ray.
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

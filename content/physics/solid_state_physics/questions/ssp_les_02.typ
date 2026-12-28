@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-Iron is bcc ($alpha$-Fe, $a = 2.87 thin "Å"$) below $910 thin degree "C"$ and fcc ($gamma$-Fe, $a = 3.64 thin "Å"$) between $910 thin degree "C"$ and $1390 thin degree "C"$. Assuming the iron atoms are rigid touching spheres of identical diameter in both phases, what is the density ratio $rho_gamma / rho_alpha$?
+Iron has a bcc structure ($alpha$-Fe) below $910 thin degree "C"$ and an fcc structure ($gamma$-Fe) between $910 thin degree "C"$ and $1390 thin degree "C"$. Assuming the iron atoms are rigid touching spheres of identical diameter in both phases (neglecting thermal expansion), what is the density ratio $rho_gamma / rho_alpha$?
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

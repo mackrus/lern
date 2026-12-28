@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-Using the Debye temperatures found from the table ($Theta_D ("K") approx 91 thin "K"$, $Theta_D ("KCl") approx 234 thin "K"$), determine the molar heat capacities of potassium ($"K"$) and potassium chloride ($"KCl"$) at $T = 300 thin "K"$.
+Given Debye temperatures $Theta_D ("K") approx 91 thin "K"$ and $Theta_D ("KCl") approx 234 thin "K"$, determine the molar heat capacities of potassium ($"K"$) and potassium chloride ($"KCl"$) at $T = 300 thin "K"$.
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

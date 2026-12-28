@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-The same germanium sample is doped with $N_D = 10^(20) thin "m"^(-3)$ phosphorus atoms (fully ionized at $T = 300 thin "K"$). Using $n_i = 2.4 times 10^(19) thin "m"^(-3)$, $mu_e = 0.39 thin "m"^2 "V"^(-1) "s"^(-1)$, and $mu_h = 0.19 thin "m"^2 "V"^(-1) "s"^(-1)$, does intrinsic or extrinsic conductivity dominate at $300 thin "K"$, and what is the exact electrical conductivity $sigma$?
+A germanium sample is doped with $N_D = 10^(20) thin "m"^(-3)$ phosphorus atoms (fully ionized at $T = 300 thin "K"$). Using $n_i = 2.4 times 10^(19) thin "m"^(-3)$, $mu_e = 0.39 thin "m"^2 "V"^(-1) "s"^(-1)$, and $mu_h = 0.19 thin "m"^2 "V"^(-1) "s"^(-1)$, does intrinsic or extrinsic conductivity dominate at $300 thin "K"$, and what is the exact electrical conductivity $sigma$?
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

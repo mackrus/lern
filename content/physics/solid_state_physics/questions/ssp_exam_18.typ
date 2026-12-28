@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-The figure below shows the phonon dispersion relation (energy $E$ vs wave vector along $Gamma arrow.r X$, i.e. $chevron.l 100 chevron.r$) for lattice vibrations in aluminium (fcc, $a = 4.05 thin "Å"$, so $k_X = 2 pi / a$). Determine graphically the velocity of long-wavelength transverse vibrations ($v = (dif omega) / (dif k)$) in the $chevron.l 100 chevron.r$ direction. _(Hint: $E = planck omega$; the dashed tangent line to the TA branch passes through $(0.5 thin k_X, 18.9 thin "meV")$.)_
+The figure below shows the phonon dispersion relation (energy $E$ vs wave vector along $Gamma arrow.r X$, i.e. $chevron.l 100 chevron.r$) for lattice vibrations in aluminium (fcc, $a = 4.05 thin "Å"$, so $k_X = 2 pi / a$). Determine graphically the velocity of long-wavelength transverse vibrations ($v = (dif omega) / (dif k)$) in the $chevron.l 100 chevron.r$ direction. _(Hint: $E = planck omega$; the dashed tangent line to the TA branch passes through $(0.5 thin k_X, 18.85 thin "meV")$.)_
 
 #align(center, box(width: 245pt, height: 185pt, {
   place(top + left, line(start: (40pt, 120pt), end: (200pt, 120pt), stroke: 0.4pt + rgb("#cbd5e1")))
@@ -95,7 +95,7 @@ The figure below shows the phonon dispersion relation (energy $E$ vs wave vector
   place(top + left, dx: 2pt, dy: 8pt, text(size: 9pt)[Energy [meV]])
   place(top + left, dx: 204pt, dy: 32pt, text(size: 9pt, fill: rgb("#1d4ed8"))[LA])
   place(top + left, dx: 204pt, dy: 76pt, text(size: 9pt, fill: rgb("#dc2626"))[TA])
-  place(top + left, dx: 123.0pt, dy: 87.4pt, text(size: 8.5pt, fill: rgb("#dc2626"))[$18.9$ meV])
+  place(top + left, dx: 123.0pt, dy: 87.4pt, text(size: 8.5pt, fill: rgb("#dc2626"))[$18.85$ meV])
 }))
 
 #pagebreak()

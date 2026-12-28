@@ -13,12 +13,12 @@ Increases by $+0.15 degree$
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-Decreases by $-0.15 degree$
+Decreases by $0.15 degree$
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-Decreases by $-0.05 degree$
+Decreases by $0.05 degree$
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

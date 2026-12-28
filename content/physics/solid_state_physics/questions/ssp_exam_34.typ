@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-Using the same cesium plot ($C_V / T$ vs $T^2$, with $y$-intercept $gamma = 35 thin "J m"^(-3) "K"^(-2)$ and points $(0.01, 40)$ and $(0.25, 160)$), calculate the Debye temperature $Theta_D$, Fermi energy $E_F$, and Fermi velocity $v_F$ of cesium. _(Cesium is bcc with lattice constant $a = 6.14 thin "Å"$ and $1$ valence electron per atom.)_
+For cesium, a low-temperature plot of $C_V / T$ versus $T^2$ is linear with $y$-intercept $gamma = 35 thin "J m"^(-3) "K"^(-2)$ and passes through $(0.01, 40)$ and $(0.25, 160)$ (in SI units). Calculate the Debye temperature $Theta_D$, Fermi energy $E_F$, and Fermi velocity $v_F$ of cesium. _(Cesium is bcc with lattice constant $a = 6.14 thin "Å"$ and $1$ valence electron per atom.)_
 
 #align(center, box(width: 245pt, height: 185pt, {
   place(top + left, line(start: (45pt, 150.0pt), end: (225pt, 150.0pt), stroke: 0.4pt + rgb("#cbd5e1")))

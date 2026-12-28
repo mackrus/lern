@@ -3,7 +3,7 @@
 #set text(size: q_size)
 #set list(..list_style)
 
-For the same $p$-type germanium sample ($R_H = +4.5 times 10^(-3) thin "m"^3 "C"^(-1)$, $p approx N_A = 1.39 times 10^(21) thin "m"^(-3)$), determine the hole concentration $p$ and minority electron concentration $n$ at $T = 300 thin "K"$. _(Use $n_i = 2.4 times 10^(19) thin "m"^(-3)$ for $"Ge"$ at $300 thin "K"$.)_
+A $p$-type germanium sample in the exhaustion regime has Hall coefficient $R_H = +4.5 times 10^(-3) thin "m"^3 "C"^(-1)$. Determine the hole concentration $p$ and minority electron concentration $n$ at $T = 300 thin "K"$. _(Use $n_i = 2.4 times 10^(19) thin "m"^(-3)$ for $"Ge"$ at $300 thin "K"$.)_
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

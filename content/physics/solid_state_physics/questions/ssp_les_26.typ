@@ -8,7 +8,7 @@ The electronic density of states (DOS) of fcc nickel ($"Ni"$, valence configurat
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-Area $= 10$ electrons/atom; $gamma approx 6.6 thin "mJ mol"^(-1) "K"^(-2)$ (close to experimental $7.02 thin "mJ mol"^(-1) "K"^(-2)$)
+Area $= 10$ electrons/atom; $gamma approx 6.6 thin "mJ mol"^(-1) "K"^(-2)$
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)

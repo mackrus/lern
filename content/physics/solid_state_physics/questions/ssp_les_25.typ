@@ -8,12 +8,12 @@ Consider free electrons in a 1D box of length $L$ with periodic boundary conditi
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-$D(E) = (L / pi) (sqrt(2 m_e) / planck) E^(-1/2)$ (diverges as $E arrow.r 0$, unlike 3D where $D(E) prop E^(1/2)$)
+$D(E) = (L / pi) (sqrt(2 m_e) / planck) E^(-1/2)$
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-$D(E) = (L / (2 pi)) (2 m_e / planck^2) = "const"$ (same as 2D)
+$D(E) = (L / (2 pi)) (2 m_e / planck^2) = "const"$
 
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
@@ -23,7 +23,7 @@ $D(E) = (L / pi) (sqrt(2 m_e) / planck) E^(1/2)$
 #pagebreak()
 #set page(width: a_width, margin: a_margin)
 #set text(size: a_size)
-$D(E) = (L / (2 pi)) (sqrt(2 m_e) / planck) E^(-1/2)$ (forgetting spin degeneracy)
+$D(E) = (L / (2 pi)) (sqrt(2 m_e) / planck) E^(-1/2)$
 
 #expl_page(include "../explanations/ssp_les_25.typ")
 #formulae_page(include "../formulae/ssp_les_25.typ")
